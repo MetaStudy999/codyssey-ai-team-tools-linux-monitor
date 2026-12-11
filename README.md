@@ -128,6 +128,8 @@ cd codyssey-ai-team-tools-linux-monitor
 
 ### 제8장. CPU·메모리·디스크 측정과 임계값
 
+[제8장 따라하기 교안](docs/chapters/08-resource-metrics-and-thresholds.md) · [제8장 실습](docs/labs/08-resource-metrics-and-thresholds.md) — Bash 독립 시험 8/8 PASS, 사용자 환경 미검증.
+
 - 8.1 자원 사용률 개념과 측정 도구 선택
 - 8.2 CPU/MEM/root partition 사용률 수집·파싱
 - 8.3 CPU>20%, MEM>10%, DISK>80% 경고 및 경계 조건
