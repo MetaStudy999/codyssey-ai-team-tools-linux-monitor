@@ -74,6 +74,8 @@ Linux Monitor (리눅스 시스템 관제 및 자동화)
 
 ## 제6장. 애플리케이션 실행 환경 구축
 
+[제6장 상세 따라하기 — CH06-APPLICATION-RUNTIME.md](docs/CH06-APPLICATION-RUNTIME.md)
+
 - 6.1 제공 애플리케이션 구조 이해
 - 6.2 `agent-app.zip` 압축 해제
 - 6.3 애플리케이션 파일 배치
