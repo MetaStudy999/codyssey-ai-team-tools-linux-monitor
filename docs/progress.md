@@ -9,8 +9,8 @@
 | 02 공식 평가 분석 | DONE | 19개 원문·ID 유지 |
 | 03 평가 대응 사전 설계 | DONE | 19개 답변·근거·재현·심화 초안, 실제 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 12장 및 문항별 연결 |
-| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 12장 중 제1~8장 작성 (8/12); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 8/12; Bash 독립 시험 8/8 PASS; 사용자 환경 NOT_VERIFIED |
+| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 12장 중 제1~9장 작성 (9/12); 기존 자료 유지 |
+| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 9/12; 제9장 Bash 독립 시험 8/8 PASS; 실제 환경 NOT_VERIFIED |
 | 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
 | 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 19/19, 실제 증거·시연 미확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
@@ -72,3 +72,9 @@
 - [교안](chapters/08-resource-metrics-and-thresholds.md) · [실습](labs/08-resource-metrics-and-thresholds.md): 작성 완료.
 - Bash 독립 시험 8/8 PASS. 평가 ID: B4-1-E06, B4-1-E10, B4-1-E15, B4-1-E17. 공식 추적표 유지.
 - 실제 사용자 환경 및 평가 증거 NOT_VERIFIED. 다음: 제9장. 로그 누적 및 용량 관리.
+
+## 현행 제9장 작성 기록
+
+- [교안](chapters/09-log-append-and-rotation.md) · [실습](labs/09-log-append-and-rotation.md): 작성 완료.
+- 독립 시험 8/8 PASS, 실제 VM/통합·사용자 숙달 NOT_VERIFIED.
+- 평가 ID: B4-1-E06, B4-1-E08, B4-1-E10, B4-1-E12, B4-1-E16, B4-1-E17, B4-1-E19. 공식 원문·추적표 유지. 다음: 제10장. cron 자동 실행과 운영 검증.

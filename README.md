@@ -136,6 +136,8 @@ cd codyssey-ai-team-tools-linux-monitor
 
 ### 제9장. 로그 누적 및 용량 관리
 
+[제9장 따라하기 교안](docs/chapters/09-log-append-and-rotation.md) · [제9장 실습](docs/labs/09-log-append-and-rotation.md) — Bash 독립 시험 8/8 PASS, 실제 환경 미검증.
+
 - 9.1 시간·PID·자원 수치 로그 형식
 - 9.2 리다이렉션 >와 >>의 차이
 - 9.3 monitor.log 권한·누적·10MB/10개 회전 검증
