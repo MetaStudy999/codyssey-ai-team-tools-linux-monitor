@@ -8,6 +8,8 @@ Linux Monitor (리눅스 시스템 관제 및 자동화)
 
 ## 제1장. 미션 이해
 
+[제1장 상세 따라하기 — CH01-MISSION-INTRO.md](docs/CH01-MISSION-INTRO.md)
+
 - 1.1 미션 소개
 - 1.2 학습 목표
 - 1.3 미션 요구사항
