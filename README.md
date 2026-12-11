@@ -110,6 +110,8 @@ cd codyssey-ai-team-tools-linux-monitor
 
 ### 제6장. 제공 앱 실행 및 부트 점검
 
+[제6장 따라하기 교안](docs/chapters/06-agent-boot-check.md) · [제6장 실습](docs/labs/06-agent-boot-check.md) — 문서 완료, 실제 환경 미검증.
+
 - 6.1 agent-app.zip 및 아키텍처별 실행 파일 확인
 - 6.2 AGENT_HOME/PORT/UPLOAD_DIR/KEY_PATH/LOG_DIR 및 t_secret.key 구성
 - 6.3 일반 계정 Boot Sequence 5단계와 Agent READY
