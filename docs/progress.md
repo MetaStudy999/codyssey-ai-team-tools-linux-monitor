@@ -1,6 +1,6 @@
 # B4-1 진행 관리
 
-- 기준: 2026-12-12 문서 표준화 V1.2.0. [미션](mission.md) · [평가 원문](evaluation/criteria.md) · [추적표](evaluation/traceability.md) · [README](../README.md).
+- 기준: 2026-12-12 문서 표준화 V1.3.0. [미션](mission.md) · [평가 원문](evaluation/criteria.md) · [추적표](evaluation/traceability.md) · [README](../README.md).
 - 과거 14장 고정 조건 취소, 신규 12장으로 재설계. 공식 미션·평가 원문 및 백업 보존. 제공 ZIP 존재; 파일/앱 실행 미검증. 문서 완료와 실제 기능·학습자 이해도는 별개.
 
 | 단계 | 상태 | 근거 |
@@ -21,3 +21,6 @@
 
 ## 이전 이력
 [표준화 전 진행 기록](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/blob/654b8d08c96e9ced1a44a528450f2635836d1b8a/docs/progress.md). [기존 자료](../backup/).
+
+## 평가 우선 적용
+[평가 현장 안내](evaluation/EVALUATION_GUIDE.md) · [추적표](evaluation/traceability.md). 사전 설계 19/19, DRAFTED 19/19, 실제 VERIFIED/REPRODUCED/REHEARSED/READY 각 0/19. 문서 범위만 변경했다. 다음 작업은 장별 교안·실습에서 해당 평가 자료를 보완한다.
