@@ -38,7 +38,7 @@ sudo -n grep -nE '^[[:space:]]*(Include|Port|PermitRootLogin|Match)' /etc/ssh/ss
 sudo -n ls -la /etc/ssh/sshd_config.d
 ```
 
-cp -a는 권한과 속성을 보존한다. 기존 설정의 Include, Match, Port 중복을 직접 확인한다. 전용 VM에서 승인된 편집기로 다음 두 전역 지시문을 기존 설정과 충돌하지 않도록 반영한다. 예: sudo -nedit /etc/ssh/sshd_config (sudoedit 사용 가능 권한 필요). 전역 설정은 Match 블록 앞에 둔다.
+cp -a는 권한과 속성을 보존한다. 기존 설정의 Include, Match, Port 중복을 직접 확인한다. 전용 VM에서 승인된 편집기로 다음 두 전역 지시문을 기존 설정과 충돌하지 않도록 반영한다. 예: sudo -n -e /etc/ssh/sshd_config (sudoedit 사용 가능 권한 필요). 전역 설정은 Match 블록 앞에 둔다.
 
 ```text
 Port 20022
