@@ -32,32 +32,43 @@ read -r -p '확인한 실행 파일 절대경로: ' APP
 file "$APP"
 ```
 
-APP이 해당 임시 경로 안의 일반 파일이며 아키텍처가 일치하는지 직접 확인한다. 다음 블록은 신규 경로에만 적용한다.
+APP이 해당 임시 경로 안의 일반 파일이며 아키텍처가 일치하는지 직접 확인한다. 제공 파일명을 보존한다. 아래 APP_NAME을 설정하고 같은 Bash 세션에서 진행한다.
+
+```bash
+APP_NAME=$(basename -- "$APP")
+case "$APP_NAME" in
+  agent-app-linux-x86|agent-app-linux-arm64) ;;
+  *) echo 'STOP: unexpected file name'; unset APP_NAME ;;
+esac
+```
+
+APP_NAME이 비어 있으면 중단한다. 다음 블록은 신규 경로에만 적용한다.
 
 ```bash
 (
   set -e
   sudo -n true
-  for path in /srv/agent-app/agent-run /srv/agent-app/api_keys/t_secret.key; do
+  test -n "${APP_NAME:-}"
+  for path in "/srv/agent-app/$APP_NAME" /srv/agent-app/api_keys/t_secret.key; do
     if sudo -n test -e "$path" || sudo -n test -L "$path"; then
       echo "STOP: existing $path"; exit 1
     fi
   done
-  sudo -n install -o agent-admin -g agent-core -m 750 "$APP" /srv/agent-app/agent-run
+  sudo -n install -o agent-admin -g agent-core -m 750 "$APP" "/srv/agent-app/$APP_NAME"
   sudo -n -u agent-admin sh -c 'set -C; umask 007; printf "%s\n" agent_api_key_test > /srv/agent-app/api_keys/t_secret.key'
   sudo -n -u agent-admin chmod 660 /srv/agent-app/api_keys/t_secret.key
-  sudo -n stat -c '%a %U %G %n' /srv/agent-app/agent-run /srv/agent-app/api_keys/t_secret.key
+  sudo -n stat -c '%a %U %G %n' "/srv/agent-app/$APP_NAME" /srv/agent-app/api_keys/t_secret.key
 )
 ```
 
-install은 선택 파일을 지정한 권한으로 복사한다. 실행 파일 이름을 agent-run으로 정한 것은 실습 설계이며 제7장 관제에서 실제 이름을 반영한다. 제공 파일이 상대경로의 부속 자료를 요구하면 실제 ZIP 구조를 확인하여 원래 이름과 배치를 유지하고 관제 대상 이름도 맞춘다. 기존 파일을 덮어쓰지 않는다. 키 내용은 공개하지 않고 읽기 가능 여부만 확인한다.
+install은 선택 파일을 지정한 권한으로 복사한다. 제공 파일명을 유지하므로 제7장 관제에서도 실제 이름을 식별할 수 있다. 상대경로 부속 자료가 필요한 경우 원래 배치를 확인한다. 기존 파일을 덮어쓰지 않는다. 키 내용은 공개하지 않고 읽기 가능 여부만 확인한다.
 
 ## 실습 6.3 — 앱 실행 및 시작 로그
 
 콘솔 A에서 아래 명령을 실행한다. sudo는 일반 계정으로 전환하는 용도이며 앱 자체는 Root가 아니다.
 
 ```bash
-sudo -n -u agent-admin env AGENT_HOME=/srv/agent-app AGENT_PORT=15034 AGENT_UPLOAD_DIR=/srv/agent-app/upload_files AGENT_KEY_PATH=/srv/agent-app/api_keys/t_secret.key AGENT_LOG_DIR=/var/log/agent-app /srv/agent-app/agent-run
+sudo -n -u agent-admin env AGENT_HOME=/srv/agent-app AGENT_PORT=15034 AGENT_UPLOAD_DIR=/srv/agent-app/upload_files AGENT_KEY_PATH=/srv/agent-app/api_keys/t_secret.key AGENT_LOG_DIR=/var/log/agent-app "/srv/agent-app/$APP_NAME"
 ```
 
 실제 5단계 [OK]와 Agent READY를 기록한다. 실패 시 재시작을 반복하지 말고 파일 형식, 환경 변수, 권한, 키 경로 및 포트 충돌을 확인한다.
@@ -80,3 +91,7 @@ ps -u agent-admin -o pid,comm,etime
 - [ ] 관련 평가 질문에 직접 답변
 
 실제 날짜·환경·커밋·출력: 미기록. 사용자 직접 재현: NOT_VERIFIED.
+
+### 제공 ZIP 독립 검증 기록
+
+2026-12-12, 제공된 로컬 ZIP의 Git blob SHA-1을 계산하여 GitHub의 assets/agent-app.zip와 일치함을 확인: a5d6f5cbcd3fdddceb5e446d1f404f7c43d2e8e4. Python zipfile CRC 검사 정상(손상 항목 없음). 실제 바이너리 항목: agent-app-linux-x86, agent-app-linux-arm64. __MACOSX 항목은 실행 파일이 아니다. 이 검사는 압축 파일의 동일성·무결성에 한정되며 실행 또는 장애 재현 성공은 아니다.
