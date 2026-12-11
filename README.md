@@ -19,6 +19,8 @@ Linux Monitor (리눅스 시스템 관제 및 자동화)
 
 ## 제2장. 개발환경 구축
 
+[제2장 상세 따라하기 — CH02-DEVELOPMENT-ENVIRONMENT.md](docs/CH02-DEVELOPMENT-ENVIRONMENT.md)
+
 - 2.1 iMac 시스템 환경 확인
 - 2.2 OrbStack 설치 및 환경 확인
 - 2.3 미션 전용 Ubuntu 생성
