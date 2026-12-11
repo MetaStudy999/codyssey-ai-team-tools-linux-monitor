@@ -60,6 +60,8 @@ Linux Monitor (리눅스 시스템 관제 및 자동화)
 
 ## 제5장. 디렉터리 및 접근 권한 관리
 
+[제5장 상세 따라하기 — CH05-DIRECTORY-ACCESS-PERMISSIONS.md](docs/CH05-DIRECTORY-ACCESS-PERMISSIONS.md)
+
 - 5.1 리눅스 파일 및 디렉터리 권한 이해
 - 5.2 애플리케이션 디렉터리 구성
 - 5.3 `upload_files` 공유 디렉터리 생성
