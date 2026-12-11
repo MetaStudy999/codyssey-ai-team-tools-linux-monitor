@@ -12,7 +12,9 @@
 
 제2장에서 준비한 미션 전용 Ubuntu 머신 codyssey-linux-lab에서만 실습합니다. 제3장의 SSH·방화벽, 제4장의 사용자·그룹, 제5장의 디렉터리 권한 설정이 완료되어 있어야 합니다.
 
-**원본 제공 ZIP 파일의 실제 내용은 이 교재 작성 시 직접 열람하지 못했습니다.** 따라서 파일 이름이나 의존성, HTTP API(프로그램 간 통신 인터페이스) 주소를 추정하여 고정하지 않습니다. 실습자는 제공된 파일을 직접 확인하고 아래 분기 중 맞는 방법을 사용합니다.
+**제공된 agent-app.zip 원본을 직접 검사하여 교재를 수정했습니다.** 실제 자료에는 Linux x86-64 및 ARM64 실행 바이너리 두 개가 있고 Python 원본 소스 파일은 없습니다. ZIP CRC 검사와 실행 파일 형식, PyInstaller 내장 모듈 및 시작 점검 문자열을 정적으로 확인했습니다. 실행 시험은 아직 하지 않았습니다.
+
+**중요:** 두 실행 파일에서 CPU와 메모리 부하를 증가시키고 해제하는 ResourceStressor 관련 코드·문자열이 확인되었습니다. 따라서 별도 실습 머신에서만 실행하고 자원 사용량을 관찰하세요. OrbStack은 호스트 자원을 공유하므로 기존 운영 서비스에 영향이 있으면 즉시 Ctrl+C로 종료합니다. 필요하면 독립 VM을 사용합니다. 정확한 부하량이나 실행 시간은 이번 검사에서 검증하지 않았습니다.
 
 | 항목 | 요구사항 |
 |---|---|
@@ -30,7 +32,7 @@
 - 관리자 명령은 sudo -n을 사용합니다. 관리자 암호가 필요하면 중단하며 우회하지 않습니다.
 - 제공 자료는 교육기관에서 받은 신뢰할 수 있는 파일만 사용합니다. 공개 GitHub에 ZIP, 앱 바이너리, 로그, 키 파일을 임의로 올리지 않습니다.
 - 앱은 모든 IPv4 인터페이스에서 연결을 기다리는 것이 미션 요구사항입니다. 승인된 사설 실습망에서만 실행하고 인터넷 공개·포트 포워딩은 하지 않습니다.
-- 자동화 스크립트는 원본 요구사항대로 Bash로 작성합니다. 아래 Python 코드는 ZIP 검사·안전한 압축 해제 및 연결 확인을 위한 개발 준비 도구이며 관제 스크립트가 아닙니다.
+- 자동화 스크립트는 원본 요구사항대로 Bash로 작성합니다. 아래 Python 코드는 TCP 연결 확인을 위한 실습 도구이며 관제 스크립트가 아닙니다. 제공 앱 자체는 실행 바이너리입니다.
 
 ## 장별 세부 목차
 
@@ -77,7 +79,26 @@ flowchart TD
 | Boot Sequence | 프로그램이 시작하면서 필수 조건을 확인하는 순서 |
 | LISTEN | 서버가 네트워크 접속을 기다리는 상태 |
 
-원본 안내는 x86 및 ARM64용 자료를 언급합니다. Linux에서 uname -m이 x86_64라면 Linux x86/AMD64, aarch64라면 Linux ARM64용 파일을 선택합니다. ZIP 내부의 실제 파일 형식과 교육기관 설명을 우선합니다.
+### 실제 제공 자료 검사 결과
+
+원본 ZIP: 13,847,175바이트, CRC 검사 정상. SHA-256:
+
+```text
+b0489f1035369b4a8785cd84f2f0ff99f2b04f76d4caa1eca07229abb48a7732
+```
+
+| ZIP 내부 파일 | 크기(바이트) | 실제 형식 |
+|---|---:|---|
+| agent-app-linux-x86 | 6,498,144 | ELF64, x86-64, Linux, PyInstaller(Python 3.10 내장) |
+| agent-app-linux-arm64 | 7,537,848 | ELF64, AArch64, Linux, PyInstaller(Python 3.12 내장) |
+| __MACOSX/._agent-app-linux-x86 | 354 | macOS 부가 정보 |
+| __MACOSX/._agent-app-linux-arm64 | 219 | macOS 부가 정보 |
+
+Intel iMac과 일반 Intel/AMD Windows WSL2에서는 x86_64가 보통 출력되므로 agent-app-linux-x86을 사용합니다. Apple Silicon에서 aarch64가 출력되면 agent-app-linux-arm64를 사용합니다. 실제 Linux의 uname -m 출력이 기준입니다. ARM 파일은 원본 ZIP에서 실행 비트가 없으므로 배치 후 chmod로 추가합니다.
+
+PyInstaller는 Python 프로그램을 실행 파일에 묶는 도구입니다. 제공 자료에는 별도의 .py, requirements.txt, README가 없으므로 python3 agent_app.py 실행이나 pip 설치를 요구하지 않습니다. 두 바이너리는 동적 연결 ELF이며 운영체제 라이브러리 호환성은 실제 실행으로 확인해야 합니다.
+
+[제공 자료 위치와 검증 정보](../assets/README.md)
 
 ### 실습 1 — 전용 머신 접속
 
@@ -166,7 +187,7 @@ stat은 숫자 권한과 소유자·그룹을 보여주고 getfacl은 접근 제
 
 ### 실습 4 — 원본 ZIP 파일 확인
 
-**Ubuntu 터미널 A:**
+Ubuntu 터미널 A(실습 진행자):
 
 ```bash
 ls -lh "$INPUT_ZIP"
@@ -175,18 +196,18 @@ sha256sum "$INPUT_ZIP"
 unzip -l "$INPUT_ZIP"
 ```
 
-| 명령 | 설명 |
-|---|---|
-| ls -lh | 파일 존재 및 크기 확인 |
-| file | 실제 파일 종류 확인 |
-| sha256sum | 파일의 SHA-256 디지털 지문 계산 |
-| unzip -l | 압축을 풀지 않고 파일 목록 확인 |
+ls -lh는 크기, file은 실제 형식, sha256sum은 파일 내용의 디지털 지문, unzip -l은 압축을 풀지 않은 내부 목록입니다. 제2장에서 복사한 원본 ZIP이 있어야 합니다.
 
-제공 자료가 없다면 제2장 2.7절에 따라 교육기관 원본을 확보합니다. SHA-256 값은 제공처의 공식 해시와 비교할 수 있을 때 출처 측 무결성 검증에 사용합니다. 해시 계산만으로 신뢰성을 증명할 수 없습니다.
+이번에 직접 검사한 원본의 SHA-256과 일치하는지 확인합니다.
 
-### 실습 5 — 안전한 임시 작업 공간 준비
+```bash
+printf '%s  %s\n' 'b0489f1035369b4a8785cd84f2f0ff99f2b04f76d4caa1eca07229abb48a7732' "$INPUT_ZIP" | sha256sum -c -
+unzip -t "$INPUT_ZIP"
+```
 
-ZIP은 바로 운영 디렉터리에 풀지 않습니다. 새 작업 공간을 만들고 원본을 복사합니다. 아래 블록은 최초 실행 기준이며 기존 경로가 있으면 중단합니다.
+정상 결과는 OK 및 No errors detected입니다. -c -는 표준 입력에서 해시와 파일 경로를 읽어 비교합니다. 해시가 다르면 임의로 다음 단계에 넘어가지 말고 원본 자료의 버전과 출처를 확인하세요.
+
+### 실습 5 — 운영 계정 전용 작업 공간 준비
 
 ```bash
 STAGE=/home/agent-admin/b4-1-app-stage
@@ -194,6 +215,7 @@ STAGE=/home/agent-admin/b4-1-app-stage
   set -e
   lab_guard
   [ -f "$INPUT_ZIP" ] && [ ! -L "$INPUT_ZIP" ]
+  printf '%s  %s\n' 'b0489f1035369b4a8785cd84f2f0ff99f2b04f76d4caa1eca07229abb48a7732' "$INPUT_ZIP" | sha256sum -c -
   [ "$(sudo -n stat -c '%U:%G:%a' "$AGENT_HOME")" = agent-admin:agent-common:2710 ]
   if sudo -n test -e "$STAGE" || sudo -n test -L "$STAGE"; then
     echo "[STOP] 기존 작업 공간을 보존합니다."
@@ -206,125 +228,63 @@ STAGE=/home/agent-admin/b4-1-app-stage
 )
 ```
 
-| 명령/옵션 | 설명 |
-|---|---|
-| STAGE | 임시 배치 경로를 저장하는 셸 변수 |
-| test -L | 심볼릭 링크인지 검사 |
-| mkdir -m 700 | 소유자만 접근 가능한 폴더 생성 |
-| sudo -u agent-admin -H | 운영 사용자로 실행하고 HOME을 그 사용자의 홈으로 설정 |
-| install -o ... -g ... -m 600 | 파일 복사와 동시에 소유자, 그룹, 권한 지정 |
-| 600 | 소유자 읽기·쓰기만 허용 |
+mkdir -m 700은 운영 사용자만 접근할 폴더를 만들고 install -o/-g/-m은 복사 파일의 소유자·그룹·권한을 지정합니다. sudo -u agent-admin은 Root가 아니라 운영 계정으로 실행합니다. 원본 ZIP은 변경하지 않습니다.
 
-원본 ZIP은 그대로 유지됩니다. 복사한 파일의 해시가 앞서 읽은 원본과 같아야 합니다.
-
-### 실습 6 — ZIP 항목 검사 및 압축 해제
-
-압축 파일에는 상위 폴더 이동 경로(..), 절대 경로, 심볼릭 링크, 예상보다 큰 압축 해제 데이터 등이 들어갈 수 있습니다. 따라서 아래 예제는 허용된 일반 파일과 디렉터리만 새 빈 폴더에 풀도록 제한합니다.
-
-**Ubuntu 터미널 A에서 아래 전체 블록을 복사합니다.** Python은 제공 파일 준비용으로만 사용합니다.
+### 실습 6 — 현재 CPU에 맞는 실행 파일만 압축 해제
 
 ```bash
-lab_guard &&
-sudo -n -u agent-admin -H -- python3 - "$STAGE/agent-app.zip" "$STAGE/extracted" <<'PY'
-import os
-import shutil
-import stat
-import sys
-from pathlib import Path
-from zipfile import ZipFile
-
-archive = Path(sys.argv[1])
-dest = Path(sys.argv[2])
-
-if not dest.is_dir() or dest.is_symlink() or any(dest.iterdir()):
-    raise SystemExit("STOP: extraction directory must be empty")
-
-# 학습용 보호 한도: 파일 10,000개, 압축 해제 데이터 합계 1 GiB
-MAX_FILES = 10000
-MAX_BYTES = 1024 ** 3
-os.umask(0o077)
-
-with ZipFile(archive) as z:
-    entries = z.infolist()
-    if len(entries) > MAX_FILES or sum(i.file_size for i in entries) > MAX_BYTES:
-        raise SystemExit("STOP: archive exceeds lab size limits")
-
-    seen = set()
-    plan = []
-    for entry in entries:
-        raw = entry.filename
-        parts = raw.rstrip("/").split("/")
-        mode = entry.external_attr >> 16
-        kind = stat.S_IFMT(mode)
-        if (
-            not raw or raw.startswith("/") or chr(92) in raw
-            or any(p in ("", ".", "..") for p in parts)
-            or ":" in parts[0]
-            or any(ord(c) < 32 or ord(c) == 127 for c in raw)
-            or kind not in (0, stat.S_IFREG, stat.S_IFDIR)
-            or (kind == stat.S_IFDIR and not entry.is_dir())
-            or (kind == stat.S_IFREG and entry.is_dir())
-            or entry.flag_bits & 1
-        ):
-            raise SystemExit(f"STOP: unsupported entry: {raw!r}")
-        target = dest.joinpath(*parts)
-        if target in seen:
-            raise SystemExit(f"STOP: duplicate entry: {raw!r}")
-        seen.add(target)
-        plan.append((entry, target))
-
-    bad = z.testzip()
-    if bad is not None:
-        raise SystemExit(f"STOP: archive CRC error: {bad!r}")
-
-    for entry, target in plan:
-        if entry.is_dir():
-            target.mkdir(parents=True, exist_ok=True)
-        else:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            with z.open(entry) as src, target.open("xb") as out:
-                shutil.copyfileobj(src, out)
-            # 원본 실행 비트가 있을 때만 소유자 실행을 허용
-            target.chmod(0o700 if (entry.external_attr >> 16) & 0o111 else 0o600)
-
-print("OK: extracted into", dest)
-PY
+(
+  set -e
+  lab_guard
+  case "$(uname -m)" in
+    x86_64) APP=agent-app-linux-x86; HASH=cdbae8c066e734916b7cd25dc9e651818acf63b2e6817125ede5e85a4de0ff5a ;;
+    aarch64|arm64) APP=agent-app-linux-arm64; HASH=b3bf0b29fd06fcb932e6cf42ae14bcefd40ef73ea979d54411ed9265616785a6 ;;
+    *) echo "[STOP] 지원 파일이 없는 CPU 아키텍처"; exit 1 ;;
+  esac
+  sudo -n -u agent-admin -- bash -c '
+    set -e
+    set -o pipefail
+    STAGE="$1"; APP="$2"; HASH="$3"
+    cd "$STAGE"
+    printf "%s  %s\n" b0489f1035369b4a8785cd84f2f0ff99f2b04f76d4caa1eca07229abb48a7732 agent-app.zip | sha256sum -c -
+    test -d extracted && test ! -L extracted
+    [ -z "$(find extracted -mindepth 1 -print -quit)" ] || { echo "[STOP] 기존 압축 해제 파일 보존"; exit 1; }
+    umask 077
+    set -o noclobber
+    unzip -p agent-app.zip "$APP" > "extracted/$APP"
+    printf "%s  %s\n" "$HASH" "extracted/$APP" | sha256sum -c -
+    chmod 700 "extracted/$APP"
+    file "extracted/$APP"
+  ' _ "$STAGE" "$APP" "$HASH"
+)
 ```
 
-| 구성 | 설명 |
+| 명령 또는 문법 | 설명 |
 |---|---|
-| python3 - | Python 코드를 표준 입력에서 받아 실행 |
-| <<'PY' | Here Document(여러 줄 입력). 마지막 PY까지 그대로 전달 |
-| sys.argv | 명령줄에서 받은 ZIP과 목적지 경로 |
-| ZipFile.infolist | ZIP 내부 항목과 크기 조회 |
-| stat.S_IFMT | 파일 종류를 확인 |
-| testzip | 압축 데이터의 CRC(오류 검사용 값)를 검사 |
-| open("xb") | 새 파일만 생성. 이미 있는 파일은 덮어쓰지 않음 |
-| chmod | 소유자만 읽기·쓰기 또는 실행하도록 제한 |
+| case "$(uname -m)" | 실제 Linux CPU에 맞는 파일명과 해시 선택 |
+| set -o pipefail | 파이프 중간 명령이 실패해도 전체 실패로 처리 |
+| unzip -p | 지정한 파일의 내용만 표준 출력으로 압축 해제 |
+| > "extracted/$APP" | 지정한 새 파일에 저장 |
+| set -o noclobber | 기존 파일 덮어쓰기 방지 |
+| sha256sum -c - | 추출된 실행 파일이 검사한 원본과 동일한지 확인 |
+| chmod 700 | 운영 계정만 읽기·쓰기·실행 허용 |
 
-1GiB 및 10,000개 제한은 교재의 임시 보호 정책이며 미션 원본의 요구사항은 아닙니다. 정식 제공 자료가 제한보다 크다면 담당자와 확인 후 조정합니다. 암호화된 ZIP이나 링크가 포함된 ZIP은 이 예제에서 중단합니다. 실패 후 부분 파일이 남을 수 있으므로 기존 폴더를 강제로 지우지 말고 별도 경로를 준비하거나 담당자와 확인합니다.
+전체 ZIP을 풀지 않고 검증한 이름의 파일 하나만 지정합니다. __MACOSX 메타데이터는 추출하지 않습니다. 다른 아키텍처 파일은 원본 ZIP에 그대로 보존됩니다.
 
 ### 실습 7 — 압축 해제 결과 확인
 
 ```bash
-sudo -n -u agent-admin -- find "$STAGE/extracted" -maxdepth 3 -type f -print
-sudo -n -u agent-admin -- find "$STAGE/extracted" -maxdepth 3 -type f -exec file -- {} +
+sudo -n -u agent-admin -- ls -lh "$STAGE/extracted"
+sudo -n -u agent-admin -- find "$STAGE/extracted" -maxdepth 1 -type f -exec file -- {} +
 ```
 
-- find는 조건에 해당하는 파일을 찾습니다.
-- -maxdepth 3은 검색 깊이를 제한합니다.
-- -type f는 일반 파일만 대상으로 합니다.
-- -exec file -- {} +는 발견한 파일의 형식을 확인합니다.
-
-README, Python 파일, Linux ELF(실행 파일 형식), requirements.txt 등이 있는지 살펴보세요. 실제 자료에 없는 파일을 있다고 가정하지 않습니다.
+예상: x86_64 머신이면 agent-app-linux-x86 한 개, ARM 머신이면 agent-app-linux-arm64 한 개. file 결과는 ELF 64-bit 및 해당 CPU 아키텍처입니다. 아직 실행하지 않습니다.
 
 ## 6.3 애플리케이션 파일 배치
 
-### 개념 이해
+제5장에서 설정한 upload_files, api_keys, bin 디렉터리를 보호하기 위해 실행 파일은 AGENT_HOME/runtime에 배치합니다. 이 경로는 교재에서 선택한 구조입니다.
 
-제5장에서 이미 만든 upload_files, api_keys, bin을 덮어쓰지 않기 위해 제공 앱의 전체 파일 묶음을 AGENT_HOME/runtime에 배치합니다. 이 경로는 교재가 선택한 구현 방식이며 미션 원본이 특정 앱 파일 배치 경로를 요구하는 것은 아닙니다. 제공 앱의 공식 설명이 다른 배치 구조를 요구하면 해당 설명을 검토한 뒤 실습 구조를 조정합니다.
-
-### 실습 8 — 전체 제공 파일을 안전하게 배치
+### 실습 8 — 실행 파일 배치
 
 ```bash
 (
@@ -338,34 +298,20 @@ README, Python 파일, Linux ELF(실행 파일 형식), requirements.txt 등이 
   fi
   sudo -n -u agent-admin -- mv -T -- "$STAGE/extracted" "$AGENT_HOME/runtime"
   sudo -n -u agent-admin -- chmod 700 "$AGENT_HOME/runtime"
-  sudo -n -u agent-admin -- find "$AGENT_HOME/runtime" -maxdepth 3 -type f -print
+  sudo -n -u agent-admin -- ls -lh "$AGENT_HOME/runtime"
 )
 ```
 
-- mv -T는 목적지를 새 디렉터리 경로로 처리합니다.
-- 기존 경로가 있으면 먼저 중단하므로 덮어쓰지 않습니다.
-- runtime은 agent-admin만 접근하도록 설정합니다. agent-dev가 스크립트를 작성할 bin 권한에는 영향이 없습니다.
-- 앱 자료의 상대 경로를 보존합니다. 실행 파일 하나만 임의 복사하여 의존 파일을 누락하지 않습니다.
+mv -T는 지정한 디렉터리를 목적지 이름으로 이동합니다. 이미 있는 목적지는 검사에서 중단합니다. 운영 사용자 전용 700 권한으로 보호하며 개발자의 bin 경로는 변경하지 않습니다.
 
-제공 앱 ZIP 복사본은 stage에 남아 있으므로 재검토할 수 있습니다. Git 저장소와 runtime은 별도 위치입니다.
-
-### 실습 9 — 실행 파일 및 의존성 선택
+### 실습 9 — 최종 실행 파일 확인
 
 ```bash
-uname -m
-sudo -n -u agent-admin -- find "$AGENT_HOME/runtime" -type f \( -name '*.py' -o -name 'requirements.txt' -o -iname 'readme*' -o -name 'agent-app-linux*' \) -print
+sudo -n -u agent-admin -- find "$AGENT_HOME/runtime" -maxdepth 1 -type f -exec file -- {} +
+sudo -n -u agent-admin -- ls -l "$AGENT_HOME/runtime"
 ```
 
-find의 괄호와 -o는 여러 조건을 OR(또는)로 묶습니다. 파일 이름 패턴은 실제 ZIP의 목록을 확인하기 위한 예시이며, 존재를 보장하지 않습니다.
-
-| 확인된 형식 | 실행 방식 |
-|---|---|
-| 교육기관에서 지정한 Python 진입 파일 | python3 파일경로 |
-| 해당 CPU용 Linux ELF 실행 파일 | 파일경로 직접 실행 |
-| 별도 패키지·라이브러리 필요 | 제공 README의 정식 설치 절차 확인 |
-| Mac용 또는 아키텍처가 맞지 않는 실행 파일 | 실행 중단, 올바른 Linux 자료 확보 |
-
-Python 의존성이 필요한 경우에만 제공 README와 requirements.txt를 직접 확인합니다. 검증된 자료에 한해 일반 운영 사용자 소유 가상환경(venv, 프로젝트별 Python 환경)을 사용하세요. 확인되지 않은 설치 스크립트나 sudo pip install, --break-system-packages 등은 실행하지 않습니다. 의존성 목록과 ZIP이 직접 확인되지 않았으므로 이 교재는 패키지 목록을 추정하여 설치하지 않습니다.
+파일명은 agent-app-linux-x86 또는 agent-app-linux-arm64입니다. Python 소스 파일을 찾거나 새로 만들지 않습니다. 실제 실행 방법은 6.10절입니다.
 
 ## 6.4 AGENT_HOME 환경 변수 설정
 
@@ -590,9 +536,11 @@ test -r / -w는 해당 사용자가 읽고 쓸 수 있는지 검사합니다. �
 
 ## 6.10 일반 사용자 권한으로 앱 실행
 
-### 실습 19 — 실행 전 자원과 포트 확인
+**주의:** 제공 앱 내부에서 ResourceStressor(CPU·메모리 부하 생성 기능)가 확인되었습니다. 기존 운영 머신에서는 실행하지 않고 제2장에서 준비한 별도 실습 머신에서만 실행합니다. 터미널 B를 열어 free -h, top 등으로 자원 사용량을 관찰하고 시스템에 영향이 있으면 즉시 Ctrl+C로 종료합니다.
 
-**agent-admin 셸 A:**
+### 실습 19 — 실행 전 확인
+
+agent-admin 셸 A:
 
 ```bash
 whoami
@@ -601,110 +549,103 @@ source "$HOME/b4-1-agent.env"
 test -r "$AGENT_KEY_PATH" && echo "[OK] 키 읽기 가능"
 test -w "$AGENT_LOG_DIR" && echo "[OK] 로그 쓰기 가능"
 ss -ltn '( sport = :15034 )'
+free -h
 ```
 
-ss -ltn은 TCP 연결 대기 포트를 숫자로 출력합니다. 헤더 외에 15034 포트가 표시되면 이미 다른 프로세스가 사용하고 있을 수 있습니다. 기존 프로세스를 kill하거나 임의 종료하지 말고 터미널 B에서 확인합니다.
+whoami는 agent-admin, UID는 0이 아니어야 합니다. ss에서 이미 15034가 사용 중이면 중복 실행하지 않습니다. 기존 프로세스를 강제 종료하지 말고 실습 진행자 셸 B에서 확인합니다.
 
 ```bash
 sudo -n ss -ltnp '( sport = :15034 )'
 ```
 
-위 sudo 명령은 실습 진행자 셸 B에서만 실행합니다.
+### 실습 20 — CPU에 맞는 파일 자동 선택 및 검증
 
-### 실습 20 — 실제 제공 파일 선택
-
-**agent-admin 셸 A:**
+agent-admin 셸 A:
 
 ```bash
-find "$AGENT_HOME/runtime" -type f -exec file -- {} +
-```
-
-교육기관 README에 지정된 진입 파일의 전체 경로를 확인한 다음 아래 블록에 입력합니다. 예시 파일명이 실제 ZIP에 없다면 그 이름을 사용하지 않습니다.
-
-```bash
-printf '제공 앱 진입 파일의 전체 경로: '
-IFS= read -r APP_ENTRY
-APP_ENTRY=$(realpath -e -- "$APP_ENTRY") && printf '선택 경로: %s\n' "$APP_ENTRY"
-```
-
-realpath -e는 존재하는 경로를 실제 절대경로로 바꿉니다. 경로가 없으면 오류가 발생합니다. APP_ENTRY는 현재 셸에만 저장됩니다.
-
-다음 블록은 경로가 runtime 내부인지, 사용자 권한과 환경 변수가 맞는지 확인한 뒤 파일 유형을 출력합니다.
-
-```bash
-(
-  set -e
-  [ "$(hostname)" = codyssey-linux-lab ] && [ "$(whoami)" = agent-admin ] && [ "$(id -u)" != 0 ]
-  [ "$AGENT_HOME" = /home/agent-admin/agent-app ] && [ "$AGENT_PORT" = 15034 ]
-  case "$APP_ENTRY" in
-    "$AGENT_HOME/runtime/"*) ;;
-    *) echo "[STOP] 제공 앱 경로가 아닙니다."; exit 1 ;;
-  esac
-  test -f "$APP_ENTRY"
+case "$(uname -m)" in
+  x86_64) APP_ENTRY="$AGENT_HOME/runtime/agent-app-linux-x86"; APP_HASH=cdbae8c066e734916b7cd25dc9e651818acf63b2e6817125ede5e85a4de0ff5a ;;
+  aarch64|arm64) APP_ENTRY="$AGENT_HOME/runtime/agent-app-linux-arm64"; APP_HASH=b3bf0b29fd06fcb932e6cf42ae14bcefd40ef73ea979d54411ed9265616785a6 ;;
+  *) APP_ENTRY=""; APP_HASH=""; echo "[STOP] 지원하지 않는 CPU" ;;
+esac
+if [ -n "$APP_ENTRY" ] && [ -f "$APP_ENTRY" ] && [ ! -L "$APP_ENTRY" ]; then
   file "$APP_ENTRY"
-)
+  printf '%s  %s\n' "$APP_HASH" "$APP_ENTRY" | sha256sum -c -
+  ls -l "$APP_ENTRY"
+else
+  echo "[STOP] 실행 파일 준비 확인"
+fi
 ```
 
-파일 설명과 uname -m을 비교합니다. x86-64 실행 파일은 x86_64 환경, ARM aarch64 실행 파일은 aarch64 환경을 사용합니다. 제공 자료의 설명이 다르면 실행하지 않습니다.
+case는 실제 CPU 아키텍처에 맞는 파일을 선택합니다. 실행 전에 해시와 ELF 형식을 확인하세요.
 
-### 실습 21 — Python 소스인 경우
+### 실습 21 — 제공 바이너리 실행
 
-APP_ENTRY가 교육기관에서 지정한 Python 진입 파일이고 필요한 의존성이 준비된 경우에만 실행합니다.
+아래 블록 하나로 일반 사용자인지, 머신과 환경 변수가 맞는지, 원본 파일이 맞는지, 포트가 비어 있는지 확인한 뒤 실행합니다. Python 인터프리터로 실행하지 않습니다.
 
 ```bash
 (
   set -e
+  set -o pipefail
   [ "$(uname -s)" = Linux ] && [ "$(hostname)" = codyssey-linux-lab ] && [ "$(whoami)" = agent-admin ]
-  [ "$(id -u)" != 0 ] && [ "$AGENT_PORT" = 15034 ]
-  case "$APP_ENTRY" in
-    "$AGENT_HOME/runtime/"*.py) ;;
-    *) echo "[STOP] Python 진입 파일 경로를 확인하세요."; exit 1 ;;
+  [ "$(id -u)" != 0 ]
+  source "$HOME/b4-1-agent.env"
+  [ "$AGENT_HOME" = /home/agent-admin/agent-app ] && [ "$AGENT_PORT" = 15034 ]
+  [ "$AGENT_UPLOAD_DIR" = "$AGENT_HOME/upload_files" ]
+  [ "$AGENT_KEY_PATH" = "$AGENT_HOME/api_keys/t_secret.key" ]
+  [ "$AGENT_LOG_DIR" = /var/log/agent-app ]
+  case "$(uname -m)" in
+    x86_64) APP="$AGENT_HOME/runtime/agent-app-linux-x86"; HASH=cdbae8c066e734916b7cd25dc9e651818acf63b2e6817125ede5e85a4de0ff5a ;;
+    aarch64|arm64) APP="$AGENT_HOME/runtime/agent-app-linux-arm64"; HASH=b3bf0b29fd06fcb932e6cf42ae14bcefd40ef73ea979d54411ed9265616785a6 ;;
+    *) echo "[STOP] 지원하지 않는 CPU"; exit 1 ;;
   esac
-  test -f "$APP_ENTRY"
+  test -f "$APP" && test ! -L "$APP"
+  printf '%s  %s\n' "$HASH" "$APP" | sha256sum -c -
+  test -r "$AGENT_KEY_PATH"
+  cmp -s "$AGENT_KEY_PATH" <(printf '%s\n' agent_api_key_test)
+  test -w "$AGENT_UPLOAD_DIR"
+  test -w "$AGENT_LOG_DIR"
+  LISTENERS=$(ss -H -ltn '( sport = :15034 )')
+  [ -z "$LISTENERS" ] || { echo "[STOP] 15034 포트 사용 중"; exit 1; }
+  chmod u+x "$APP"
   cd "$AGENT_HOME"
-  python3 -u "$APP_ENTRY"
+  "$APP"
 )
 ```
 
-python3 -u는 출력 버퍼링을 줄여 시작 로그를 즉시 확인하는 데 도움이 됩니다. 제공 README에서 다른 작업 디렉터리나 가상환경 Python을 요구하면 그 지침을 사용합니다. 임의의 다른 Python 파일을 실행하지 않습니다.
+| 명령 | 설명 |
+|---|---|
+| source | 본인의 환경 변수 설정을 현재 셸에 적용 |
+| cmp -s | 테스트 키 값이 원본 요구값과 일치하는지 화면 출력 없이 검사 |
+| ss -H -ltn | 헤더 없이 TCP 연결 대기 소켓 출력 |
+| [ -z "$LISTENERS" ] | 해당 포트에 연결 대기 중인 행이 없는지 확인 |
+| chmod u+x | 파일 소유자에게 실행 권한 추가 |
+| cd "$AGENT_HOME" | 앱 기본 디렉터리로 이동 |
+| "$APP" | 확인된 Linux 실행 파일을 일반 사용자로 직접 실행 |
 
-### 실습 22 — Linux 실행 파일인 경우 (Python 실행과 택일)
-
-교육기관이 제공한 실행 바이너리가 CPU 아키텍처와 맞고 신뢰할 수 있는 자료인 경우에만 실행합니다.
+Intel iMac의 실제 핵심 실행 명령은 환경 변수를 설정한 agent-admin 셸에서 다음과 같습니다.
 
 ```bash
-(
-  set -e
-  [ "$(uname -s)" = Linux ] && [ "$(hostname)" = codyssey-linux-lab ] && [ "$(whoami)" = agent-admin ]
-  [ "$(id -u)" != 0 ] && [ "$AGENT_PORT" = 15034 ]
-  case "$APP_ENTRY" in
-    "$AGENT_HOME/runtime/"*) ;;
-    *) echo "[STOP] 제공 앱 경로를 확인하세요."; exit 1 ;;
-  esac
-  test -f "$APP_ENTRY"
-  FORMAT=$(file -b "$APP_ENTRY")
-  case "$(uname -m):$FORMAT" in
-    x86_64:*ELF*x86-64*|aarch64:*ELF*aarch64*) ;;
-    *) echo "[STOP] ELF 파일 또는 CPU 아키텍처 불일치"; exit 1 ;;
-  esac
-  chmod u+x "$APP_ENTRY"
-  cd "$AGENT_HOME"
-  "$APP_ENTRY"
-)
+cd "$AGENT_HOME" && "$AGENT_HOME/runtime/agent-app-linux-x86"
 ```
 
-- file -b는 파일 이름을 제외한 형식 설명만 출력합니다.
-- case는 CPU와 파일 형식 조합을 검사합니다.
-- chmod u+x는 소유자 실행 권한만 추가합니다.
-- "$APP_ENTRY"는 해당 제공 파일을 직접 실행합니다.
+ARM64에서는 파일명만 agent-app-linux-arm64로 바뀝니다. 위 핵심 명령은 설명용입니다. 이미 앱이 실행 중이면 다시 실행하지 마세요.
 
-바이너리가 아니거나 형식 설명이 다르면 교육기관 제공 실행법을 확인합니다. Root로 실행하거나 미션과 무관한 앱으로 대체하지 않습니다.
+### 실습 22 — 실행 중 자원 상태 관찰
 
-앱이 정상 시작되면 터미널 A는 실행 중 상태로 유지됩니다. 다음 명령은 별도 터미널 B에서 진행합니다.
+터미널 A의 앱을 실행 상태로 유지하고 별도 Ubuntu 터미널 B에서 다음을 수행합니다.
+
+```bash
+free -h
+uptime
+ps -u agent-admin -o pid,ppid,comm,%cpu,%mem
+```
+
+free는 메모리, uptime은 평균 시스템 부하, ps는 운영 사용자 프로세스별 CPU와 메모리 사용률을 확인합니다. %CPU는 ps의 산출 기준에 따른 값이므로 순간 전체 CPU 사용률과 다릅니다. 이 앱의 내장 부하 기능은 정적 검사에서 확인한 것이며 실제 부하 크기와 동작 주기는 실습 결과를 기준으로 판단합니다. 자원 부족 또는 기존 운영 서비스 영향이 감지되면 A에서 Ctrl+C로 종료합니다.
 
 ## 6.11 시작 점검(Boot Sequence) 5단계 확인
 
-원본 미션의 시작 점검 예시는 다음 다섯 항목입니다. 실제 출력 문구는 제공 앱 버전에 따라 다를 수 있습니다.
+원본 미션의 다섯 시작 점검 항목과 Agent READY 문자열은 두 실제 실행 파일의 내장 코드에서도 확인되었습니다. 아래는 실행 전 예상 출력이며 실제 실행 결과는 아닙니다.
 
 | 순서 | 시작 점검 | 확인 의미 |
 |---|---|---|
@@ -768,9 +709,9 @@ case "$APP_PID" in
 esac
 ```
 
-readlink는 해당 프로세스가 실제 사용 중인 실행 파일 경로를 확인합니다. Python 앱이면 Python 인터프리터 경로가 나올 수 있습니다. user=agent-admin 및 UID가 0이 아닌지 확인합니다. 관련 없는 프로세스를 앱으로 판정하지 않습니다.
+readlink는 해당 프로세스가 실제 사용 중인 실행 파일 경로를 확인합니다. PyInstaller 패키지는 부모·자식 프로세스가 같은 파일을 실행할 수 있습니다. 실제 15034 소켓을 보유한 PID의 실행 경로가 선택한 agent-app-linux-x86 또는 agent-app-linux-arm64인지, user=agent-admin 및 UID가 0이 아닌지 확인합니다. comm 이름은 길이 제한으로 잘릴 수 있으므로 전체 파일명을 comm만으로 비교하지 않습니다. 관련 없는 프로세스를 앱으로 판정하지 않습니다.
 
-제7장의 관제 대상은 실제 확인된 앱 파일명입니다. Python 파일일 경우 실제 진입 스크립트 경로, 바이너리일 경우 실제 실행 파일 경로를 개인 실습 기록에 보존합니다. 비밀이 들어 있을 수 있는 전체 프로세스 환경 변수나 명령 인수는 공개 레포에 올리지 않습니다.
+제7장의 관제 대상은 실제 확인된 앱 파일명입니다. 선택된 바이너리의 전체 경로와 실제 포트를 보유한 PID를 개인 실습 기록에 보존합니다. 제7장에서는 /proc/PID/exe 등의 실제 실행 파일 식별과 포트 상태를 사용합니다. 비밀이 들어 있을 수 있는 전체 프로세스 환경 변수나 명령 인수는 공개 레포에 올리지 않습니다.
 
 ## 6.13 TCP 15034 포트 실행 확인
 
@@ -791,7 +732,7 @@ sudo -n ufw status verbose
 
 ```text
 State   Recv-Q Send-Q Local Address:Port Peer Address:Port Process
-LISTEN  0      5      0.0.0.0:15034      0.0.0.0:*       users:(("python3",pid=1234,fd=3))
+LISTEN  0      5      0.0.0.0:15034      0.0.0.0:*       users:(("agent-app-linux",pid=1234,fd=3))
 ```
 
 실제 PID와 프로그램 이름은 다릅니다. Local Address:Port가 0.0.0.0:15034인지 확인하세요. 127.0.0.1:15034만 표시되면 해당 머신 내부 접속만 가능하므로 원본 요구조건과 다릅니다.
@@ -862,23 +803,24 @@ ss -ltn '( sport = :15034 )'
 
 헤더 외에 연결 대기 행이 없어야 합니다. 다른 서비스가 같은 포트를 사용하고 있다면 임의 종료하지 말고 확인합니다.
 
-다음 장에서 앱을 다시 실행할 때는 agent-admin 셸에 들어가 source "$HOME/b4-1-agent.env"를 실행하고, 실습 20에서 실제 진입 파일을 다시 선택한 뒤 21 또는 22 중 맞는 방식을 수행합니다. 앱을 켜 둔 상태로 제7장 관제 시험을 수행할 수도 있습니다. 중복 실행은 피합니다.
+다음 장에서 앱을 다시 실행할 때는 agent-admin 셸에 들어가 source "$HOME/b4-1-agent.env"를 실행하고, 실습 21의 CPU 자동 선택·해시 검사 실행 블록을 수행합니다. 앱을 켜 둔 상태로 제7장 관제 시험을 수행할 수도 있습니다. 중복 실행은 피합니다.
 
 ### 문제 해결
 
 | 증상 | 해결 방법 |
 |---|---|
 | ZIP이 없음 | 교육기관 원본을 확보하고 제2장 파일 복사 절차 확인 |
-| ZIP 검사 중 STOP | 경로, 링크, 중복 항목, 크기 제한 또는 압축 오류 확인. 검사를 우회하지 않음 |
+| ZIP 검사 중 STOP | 원본 SHA-256, CRC, 파일명과 경로 확인. 검사를 우회하지 않음 |
 | Permission denied | 현재 사용자와 제5장 상위 경로 권한·ACL 확인 |
 | Exec format error | Linux 및 CPU 아키텍처 일치 여부 확인 |
-| ModuleNotFoundError | 제공 README와 의존성 목록 확인, 승인된 가상환경 사용 |
+| 실행 파일이 있는데 실행 실패 | file로 ELF 아키텍처 확인. 동적 로더·시스템 라이브러리 호환성 및 실제 오류 메시지 확인. 임의 pip 설치로 해결하지 않음 |
 | Address already in use | ss -ltnp로 포트 점유 프로세스 확인. 기존 프로세스 강제 종료 금지 |
 | 환경 변수가 비어 있음 | 본인의 b4-1-agent.env를 source했는지 확인 |
 | 키 검사 실패 | 정확한 경로, 접근 권한, 테스트 문자열 한 줄 여부 확인 |
 | 로그 폴더 쓰기 오류 | agent-core 그룹과 디렉터리 권한을 제5장 기준으로 확인 |
 | Agent READY가 없거나 바로 종료됨 | 실제 오류 로그와 시작 점검 단계 확인 |
 | 15034 LISTEN인데 외부 연결 실패 | 주소, 사설망 경로, 방화벽 확인. 인터넷 공개로 해결하지 않음 |
+| CPU·메모리 급증 | 제공 앱의 부하 생성 기능일 수 있음. 별도 실습 환경에서 관찰하고 부족하거나 기존 운영에 영향이 있으면 Ctrl+C로 종료 |
 
 ### 제6장 마무리
 
