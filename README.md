@@ -102,6 +102,8 @@ cd codyssey-ai-team-tools-linux-monitor
 
 ### 제5장. 디렉터리와 접근 제어
 
+[제5장 따라하기 교안](docs/chapters/05-directory-and-access-control.md) · [제5장 실습](docs/labs/05-directory-and-access-control.md) — 문서 완료, 실제 환경 미검증.
+
 - 5.1 AGENT_HOME 및 upload_files/api_keys/로그 디렉터리
 - 5.2 소유자·그룹·모드·ACL의 차이
 - 5.3 공유/보안 영역 R/W 및 테스트 계정 차단 검증
