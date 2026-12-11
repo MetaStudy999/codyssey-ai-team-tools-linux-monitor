@@ -68,6 +68,8 @@ cd codyssey-ai-team-tools-linux-monitor
 
 ### 제1장. 미션 이해와 서버 운영 설계
 
+[제1장 따라하기 교안](docs/chapters/01-mission-and-operations.md) · [제1장 실습](docs/labs/01-mission-and-operations.md) — 문서 작성 완료, 실제 실습 미검증.
+
 - 1.1 미션 목표 및 필수 제출물
 - 1.2 장애 대응에서 로그·권한·보안의 역할
 - 1.3 목표 아키텍처와 전체 실습 순서
