@@ -85,6 +85,8 @@ cd codyssey-ai-team-tools-linux-monitor
 
 ### 제3장. SSH 보안과 방화벽 구성
 
+[제3장 따라하기 교안](docs/chapters/03-ssh-and-firewall.md) · [제3장 실습](docs/labs/03-ssh-and-firewall.md) — 문서 작성 완료, 실제 실습 미검증.
+
 - 3.1 SSH와 포트·리스닝·Root 원격 로그인 원리
 - 3.2 SSH 20022 및 Root 차단 설정·검증
 - 3.3 UFW 또는 firewalld 선택 및 TCP 20022/15034만 허용
