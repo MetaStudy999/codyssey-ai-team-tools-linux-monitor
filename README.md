@@ -76,6 +76,8 @@ cd codyssey-ai-team-tools-linux-monitor
 
 ### 제2장. 격리 Ubuntu 실습 환경 구축
 
+[제2장 따라하기 교안](docs/chapters/02-isolated-ubuntu-environment.md) · [제2장 실습](docs/labs/02-isolated-ubuntu-environment.md) — 문서 작성 완료, 실제 실습 미검증.
+
 - 2.1 Ubuntu 22.04 LTS 또는 동등 환경 및 CPU 아키텍처 확인
 - 2.2 실습 VM/컨테이너와 운영 호스트 분리
 - 2.3 GitHub·필수 명령·제공 ZIP 확인
