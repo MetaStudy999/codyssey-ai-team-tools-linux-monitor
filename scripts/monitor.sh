@@ -123,111 +123,7 @@ append_log() (
   umask 007
   [[ "$limit" =~ ^[1-9][0-9]*$ && ${#limit} -le 9 ]] || return 1
   [[ -d "$dir" && ! -L "$dir" && -w "$dir" ]] || return 1
-  [[ "$line" != *  local expected candidates listeners pid fw cpu mem disk timestamp record
-  if [[ "$(uname -s)" != Linux || "$(hostname)" != codyssey-linux-lab ||
-        "$(id -u)" == 0 || "$(id -un)" != agent-admin ]]; then
-    fail_measure "Run only on codyssey-linux-lab as agent-admin"; return 2
-  fi
-  local cmd
-  for cmd in ps readlink ss awk grep df date sleep sudo stat flock mv rm; do
-    command -v "$cmd" >/dev/null || { fail_measure "Missing command: $cmd"; return 2; }
-  done
-
-  expected=$(app_path) || { fail_measure "Unsupported CPU architecture"; return 2; }
-  candidates=$(find_app_pids "$expected") || { fail_health "Cannot inspect app processes"; return 1; }
-  [[ -n "$candidates" ]] || { fail_health "Agent app process not found: $expected"; return 1; }
-  printf '[OK] Agent process found\n'
-
-  listeners=$(ss -4 -H -ltnp '( sport = :15034 )') || { fail_health "Cannot inspect TCP port"; return 1; }
-  pid=$(find_listener_pid "$listeners" "$candidates") ||
-    { fail_health "Agent does not own 0.0.0.0:15034 LISTEN"; return 1; }
-  printf '[OK] Agent LISTEN port %s (PID:%s)\n' "$AGENT_PORT" "$pid"
-
-  fw=$(firewall_state)
-  case "$fw" in
-    ACTIVE) printf '[OK] UFW active\n' ;;
-    INACTIVE) printf '[WARNING] UFW inactive\n' ;;
-    *) printf '[WARNING] UFW status unknown; check read-only permission or backend\n' ;;
-  esac
-
-  cpu=$(cpu_percent) || { fail_measure "CPU measurement failed"; return 2; }
-  mem=$(mem_percent) || { fail_measure "Memory measurement failed"; return 2; }
-  disk=$(disk_percent) || { fail_measure "Disk measurement failed"; return 2; }
-  printf 'CPU: %s%%\nMEM: %s%%\nDISK_USED: %s%%\n' "$cpu" "$mem" "$disk"
-  warn_if_over CPU "$cpu" "$CPU_LIMIT"
-  warn_if_over MEM "$mem" "$MEM_LIMIT"
-  warn_if_over DISK_USED "$disk" "$DISK_LIMIT"
-
-  # Recheck the socket after sampling, in case the app exited meanwhile.
-  candidates=$(find_app_pids "$expected") || { fail_health "Process recheck failed"; return 1; }
-  listeners=$(ss -4 -H -ltnp '( sport = :15034 )') || { fail_health "Port recheck failed"; return 1; }
-  pid=$(find_listener_pid "$listeners" "$candidates") || { fail_health "Agent stopped during sampling"; return 1; }
-
-  timestamp=$(date '+%Y-%m-%d %H:%M:%S') || { fail_measure "Timestamp failed"; return 2; }
-  printf -v record '[%s] PID:%s CPU:%s%% MEM:%s%% DISK_USED:%s%%' "$timestamp" "$pid" "$cpu" "$mem" "$disk"
-  if [[ "$(readlink -f -- "$LOG_DIR")" != "$LOG_DIR" ||
-        "$(stat -c '%U:%G:%a' -- "$LOG_DIR" 2>/dev/null)" != agent-admin:agent-core:2770 ]]; then
-    fail_measure "Log directory missing or permissions differ from Chapter 5"; return 2
-  fi
-  append_log "$LOG_DIR" "$record" ||
-    { fail_measure "Log append/rotation failed; inspect permissions, space and archives"; return 2; }
-  printf '%s\n' "$record"
-  printf '[INFO] Log appended: %s/monitor.log\n' "$LOG_DIR"
-  return 0
-}
-
-if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
-  main "$@"
-fi
-\n'* && "$line" != *  local expected candidates listeners pid fw cpu mem disk timestamp
-  if [[ "$(uname -s)" != Linux || "$(hostname)" != codyssey-linux-lab ||
-        "$(id -u)" == 0 || "$(id -un)" != agent-admin ]]; then
-    fail_measure "Run only on codyssey-linux-lab as agent-admin"; return 2
-  fi
-  local cmd
-  for cmd in ps readlink ss awk grep df date sleep sudo; do
-    command -v "$cmd" >/dev/null || { fail_measure "Missing command: $cmd"; return 2; }
-  done
-
-  expected=$(app_path) || { fail_measure "Unsupported CPU architecture"; return 2; }
-  candidates=$(find_app_pids "$expected") || { fail_health "Cannot inspect app processes"; return 1; }
-  [[ -n "$candidates" ]] || { fail_health "Agent app process not found: $expected"; return 1; }
-  printf '[OK] Agent process found\n'
-
-  listeners=$(ss -4 -H -ltnp '( sport = :15034 )') || { fail_health "Cannot inspect TCP port"; return 1; }
-  pid=$(find_listener_pid "$listeners" "$candidates") ||
-    { fail_health "Agent does not own 0.0.0.0:15034 LISTEN"; return 1; }
-  printf '[OK] Agent LISTEN port %s (PID:%s)\n' "$AGENT_PORT" "$pid"
-
-  fw=$(firewall_state)
-  case "$fw" in
-    ACTIVE) printf '[OK] UFW active\n' ;;
-    INACTIVE) printf '[WARNING] UFW inactive\n' ;;
-    *) printf '[WARNING] UFW status unknown; check read-only permission or backend\n' ;;
-  esac
-
-  cpu=$(cpu_percent) || { fail_measure "CPU measurement failed"; return 2; }
-  mem=$(mem_percent) || { fail_measure "Memory measurement failed"; return 2; }
-  disk=$(disk_percent) || { fail_measure "Disk measurement failed"; return 2; }
-  printf 'CPU: %s%%\nMEM: %s%%\nDISK_USED: %s%%\n' "$cpu" "$mem" "$disk"
-  warn_if_over CPU "$cpu" "$CPU_LIMIT"
-  warn_if_over MEM "$mem" "$MEM_LIMIT"
-  warn_if_over DISK_USED "$disk" "$DISK_LIMIT"
-
-  # Recheck the socket after sampling, in case the app exited meanwhile.
-  candidates=$(find_app_pids "$expected") || { fail_health "Process recheck failed"; return 1; }
-  listeners=$(ss -4 -H -ltnp '( sport = :15034 )') || { fail_health "Port recheck failed"; return 1; }
-  pid=$(find_listener_pid "$listeners" "$candidates") || { fail_health "Agent stopped during sampling"; return 1; }
-
-  timestamp=$(date '+%Y-%m-%d %H:%M:%S') || { fail_measure "Timestamp failed"; return 2; }
-  printf '[%s] PID:%s CPU:%s%% MEM:%s%% DISK_USED:%s%%\n' "$timestamp" "$pid" "$cpu" "$mem" "$disk"
-  return 0
-}
-
-if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
-  main "$@"
-fi
-\r'* && -n "$line" ]] || return 1
+  [[ "$line" != *$'\n'* && "$line" != *$'\r'* && -n "$line" ]] || return 1
   bytes=$((${#line}+1))
   (( bytes <= limit )) || return 1
   expected_group=$(stat -c '%g' -- "$dir") || return 1
@@ -283,13 +179,13 @@ fi
 )
 
 main() {
-  local expected candidates listeners pid fw cpu mem disk timestamp
+  local expected candidates listeners pid fw cpu mem disk timestamp record
   if [[ "$(uname -s)" != Linux || "$(hostname)" != codyssey-linux-lab ||
         "$(id -u)" == 0 || "$(id -un)" != agent-admin ]]; then
     fail_measure "Run only on codyssey-linux-lab as agent-admin"; return 2
   fi
   local cmd
-  for cmd in ps readlink ss awk grep df date sleep sudo; do
+  for cmd in ps readlink ss awk grep df date sleep sudo stat flock mv rm; do
     command -v "$cmd" >/dev/null || { fail_measure "Missing command: $cmd"; return 2; }
   done
 
@@ -324,7 +220,15 @@ main() {
   pid=$(find_listener_pid "$listeners" "$candidates") || { fail_health "Agent stopped during sampling"; return 1; }
 
   timestamp=$(date '+%Y-%m-%d %H:%M:%S') || { fail_measure "Timestamp failed"; return 2; }
-  printf '[%s] PID:%s CPU:%s%% MEM:%s%% DISK_USED:%s%%\n' "$timestamp" "$pid" "$cpu" "$mem" "$disk"
+  printf -v record '[%s] PID:%s CPU:%s%% MEM:%s%% DISK_USED:%s%%' "$timestamp" "$pid" "$cpu" "$mem" "$disk"
+  if [[ "$(readlink -f -- "$LOG_DIR")" != "$LOG_DIR" ||
+        "$(stat -c '%U:%G:%a' -- "$LOG_DIR" 2>/dev/null)" != agent-admin:agent-core:2770 ]]; then
+    fail_measure "Log directory missing or permissions differ from Chapter 5"; return 2
+  fi
+  append_log "$LOG_DIR" "$record" ||
+    { fail_measure "Log append/rotation failed; inspect permissions, space and archives"; return 2; }
+  printf '%s\n' "$record"
+  printf '[INFO] Log appended: %s/monitor.log\n' "$LOG_DIR"
   return 0
 }
 
