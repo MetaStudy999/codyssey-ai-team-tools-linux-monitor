@@ -32,6 +32,8 @@ Linux Monitor (리눅스 시스템 관제 및 자동화)
 
 ## 제3장. 서버 보안 및 네트워크 설정
 
+[제3장 상세 따라하기 — CH03-SERVER-SECURITY-NETWORK.md](docs/CH03-SERVER-SECURITY-NETWORK.md)
+
 - 3.1 SSH(원격 접속)의 개념과 원리
 - 3.2 SSH 서버 설치
 - 3.3 SSH 포트 20022 변경
