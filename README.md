@@ -94,6 +94,8 @@ cd codyssey-ai-team-tools-linux-monitor
 
 ### 제4장. 역할 기반 사용자·그룹 구성
 
+[제4장 따라하기 교안](docs/chapters/04-users-and-groups.md) · [제4장 실습](docs/labs/04-users-and-groups.md) — 문서 완료, 실제 환경 미검증.
+
 - 4.1 Linux UID/GID와 최소 권한
 - 4.2 agent-admin/dev/test 및 agent-common/core 생성
 - 4.3 id를 통한 그룹·역할 확인
