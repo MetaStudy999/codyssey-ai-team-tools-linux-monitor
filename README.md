@@ -92,6 +92,8 @@ Linux Monitor (리눅스 시스템 관제 및 자동화)
 
 ## 제7장. 시스템 관제 스크립트 개발
 
+[제7장 상세 따라하기 — CH07-SYSTEM-MONITORING-SCRIPT.md](docs/CH07-SYSTEM-MONITORING-SCRIPT.md) · [monitor.sh 소스코드](scripts/monitor.sh)
+
 - 7.1 Bash 셸 스크립트 기본 문법
 - 7.2 `monitor.sh` 파일 생성
 - 7.3 프로세스 상태 점검 기능 구현
