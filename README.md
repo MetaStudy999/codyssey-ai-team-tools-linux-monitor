@@ -47,6 +47,8 @@ Linux Monitor (리눅스 시스템 관제 및 자동화)
 
 ## 제4장. 사용자 및 그룹 관리
 
+[제4장 상세 따라하기 — CH04-USER-GROUP-MANAGEMENT.md](docs/CH04-USER-GROUP-MANAGEMENT.md)
+
 - 4.1 리눅스 사용자 및 그룹 개념
 - 4.2 운영 관리자 `agent-admin` 생성
 - 4.3 개발자 `agent-dev` 생성
