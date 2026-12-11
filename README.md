@@ -110,6 +110,8 @@ Linux Monitor (리눅스 시스템 관제 및 자동화)
 
 ## 제8장. 로그 기록 및 관리
 
+[제8장 상세 따라하기 — CH08-LOGGING-MANAGEMENT.md](docs/CH08-LOGGING-MANAGEMENT.md) · [제8장 monitor.sh](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/blob/364c50fe1502cfbf97876a8f531c86c589cf9ba0/scripts/monitor.sh)
+
 - 8.1 로그(Log, 실행 기록)의 개념
 - 8.2 `monitor.log` 파일 생성
 - 8.3 날짜 및 시간 기록
