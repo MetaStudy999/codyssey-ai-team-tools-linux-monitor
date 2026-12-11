@@ -119,6 +119,8 @@ cd codyssey-ai-team-tools-linux-monitor
 
 ### 제7장. Bash 관제 스크립트와 정상 동작 확인
 
+[제7장 따라하기 교안](docs/chapters/07-bash-health-check.md) · [제7장 실습](docs/labs/07-bash-health-check.md) — 격리 Bash 분기 시험 4/4 PASS, 사용자 환경 미검증.
+
 - 7.1 Bash 조건문·함수·종료 코드 기초
 - 7.2 프로세스 식별(pgrep/ps)과 포트 확인(ss 등)
 - 7.3 비정상 exit 1 및 방화벽 경고 분리
