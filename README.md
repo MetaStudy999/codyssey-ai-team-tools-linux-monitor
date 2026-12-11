@@ -145,6 +145,8 @@ cd codyssey-ai-team-tools-linux-monitor
 
 ### 제10장. cron 자동 실행과 운영 검증
 
+[제10장 따라하기 교안](docs/chapters/10-cron-and-operational-verification.md) · [제10장 실습](docs/labs/10-cron-and-operational-verification.md) — 독립 통합 분기 6/6 PASS, 실제 cron 미검증.
+
 - 10.1 cron/crontab·실행 계정·환경 변수
 - 10.2 agent-admin 매분 실행 등록 및 경로 확인
 - 10.3 1~2분 내 자동 로그 증가 검증
