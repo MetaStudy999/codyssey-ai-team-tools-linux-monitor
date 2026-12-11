@@ -339,7 +339,7 @@ Data Points: 10 samples
 
 | 항목 | 내용 |
 |---|---|
-| 데이터 파일 | [agent-app.zip](../backup/assets/agent-app.zip) |
+| 데이터 파일 | [agent-app.zip](../assets/agent-app.zip) |
 | 단위문제 PDF 파일 | 사용자 제공 원문에 항목명만 있고 파일명/첨부는 확인되지 않음 |
 | x86용 실행 파일 | agent-app-linux-x86 |
 | ARM64용 실행 파일 | agent-app-linux-arm64 (ARM Apple 환경) |
