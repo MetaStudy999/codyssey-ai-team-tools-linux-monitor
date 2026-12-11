@@ -61,11 +61,11 @@ install -d는 디렉터리를 지정된 소유권과 모드로 생성한다. -m�
     file=$(sudo -n -u agent-admin mktemp "$path/ch5-demo.XXXXXX")
     sudo -n -u agent-admin chmod 660 "$file"
     for u in agent-admin agent-dev; do
-      sudo -n -u "$u" sh -c 'printf "demo\n" >> "$1"; cat "$1" >/dev/null' sh "$file"
+      sudo -n -u "$u" sh -c 'printf "demo\n" >> "$1" && cat "$1" >/dev/null' sh "$file"
       printf 'ALLOW %s %s\n' "$u" "$path"
     done
     if [ "$path" = /srv/agent-app/upload_files ]; then
-      sudo -n -u agent-test sh -c 'printf "demo\n" >> "$1"; cat "$1" >/dev/null' sh "$file"
+      sudo -n -u agent-test sh -c 'printf "demo\n" >> "$1" && cat "$1" >/dev/null' sh "$file"
       echo 'ALLOW agent-test upload_files'
     else
       sudo -n -u agent-test sh -c '
