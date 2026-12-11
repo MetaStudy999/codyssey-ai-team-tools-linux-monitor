@@ -163,6 +163,8 @@ cd codyssey-ai-team-tools-linux-monitor
 
 ### 제12장. 통합 검증 및 제출 자료 정리
 
+[제12장 따라하기 교안](docs/chapters/12-integration-and-deliverables.md) · [제12장 실습](docs/labs/12-integration-and-deliverables.md) — 기존 관제 통합 분기 재시험 6/6 PASS, 전체 교안 12/12장 완료, 실제 인수 미검증.
+
 - 12.1 필수 증거 8종 및 수행 내역서
 - 12.2 monitor.sh 소스·재현 방법·검증 결과
 - 12.3 기술 선택·Nginx 등 확장 가능성과 한계
