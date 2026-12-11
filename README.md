@@ -154,6 +154,8 @@ cd codyssey-ai-team-tools-linux-monitor
 
 ### 제11장. 선택 과제: 통계 및 시간 기반 로그 보존
 
+[제11장 따라하기 교안](docs/chapters/11-optional-statistics-and-retention.md) · [제11장 실습](docs/labs/11-optional-statistics-and-retention.md) — 선택 독립 시험 7/7 PASS, 운영 적용 미검증.
+
 - 11.1 report.sh CPU/MEM/DISK 평균·최대·최소·샘플 수
 - 11.2 선택 시간 구간 분석
 - 11.3 7일 로그 압축·아카이브 이동·30일 삭제
