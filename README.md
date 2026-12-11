@@ -127,6 +127,8 @@ Linux Monitor (리눅스 시스템 관제 및 자동화)
 
 ## 제9장. 시스템 자동 실행 설정
 
+[제9장 상세 따라하기 — CH09-SYSTEM-AUTOMATION.md](docs/CH09-SYSTEM-AUTOMATION.md)
+
 - 9.1 Cron(예약 실행)의 개념과 원리
 - 9.2 Cron 설치 및 서비스 실행
 - 9.3 Crontab 설정 방법
