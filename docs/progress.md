@@ -1,7 +1,7 @@
 # B4-1 진행 관리
 
 - 기준: 2026-12-12 문서 표준화 V1.3.0. [미션](mission.md) · [평가 원문](evaluation/criteria.md) · [추적표](evaluation/traceability.md) · [README](../README.md).
-- 과거 14장 고정 조건 취소, 신규 12장으로 재설계. 공식 미션·평가 원문 및 백업 보존. 제공 ZIP 존재; 파일/앱 실행 미검증. 문서 완료와 실제 기능·학습자 이해도는 별개.
+- 현행 12장과 평가 문항 19개를 유지한다. 제공 x86 앱과 필수 기능 검증은 전용 VM 기준이다. 학습자 직접 재현과 공식 채점은 미확인이다.
 
 | 단계 | 상태 | 근거 |
 |---|---|---|
@@ -10,11 +10,11 @@
 | 03 평가 대응 사전 설계 | DONE | 19개 답변·근거·재현·심화 초안, 실제 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 12장 및 문항별 연결 |
 | 05 장별 따라하기 교안 | COMPLETE | 현행 12장 중 제1~12장 작성 완료 (12/12); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 12/12 작성 완료; 기존 관제 통합 분기 재시험 6/6 PASS; 실제 인수 NOT_VERIFIED |
-| 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
-| 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 19/19, 실제 증거·시연 미확인 |
-| 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
-| 10 독립 모의 평가 및 최종 인수 | TODO | 사용자 수행 미실시 |
+| 06 장별 실습 및 개발 | DONE | 교안 12/12 유지. 관제·cron·공식 키 파일 호환 실행과 전용 VM 적용 확인 |
+| 07 실제 검증 및 근거 확보 | DONE | 격리 시험과 전용 Ubuntu VM에서 필수 요구사항 11/11 확인. 증거 8종과 재현 명령 기록 |
+| 08 평가 대응 자료 최종 완성 | DONE | 19/19 답변·기술 설명·코드·실제 근거·재현 명령 연결. 기능형 시험 8/19 PASS, 설명·시연 11/19 NOT_VERIFIED 유지 |
+| 09 발표 및 포트폴리오 제작 | DONE | 발표 슬라이드 10개, 8분 대본, 시연과 대체 경로, 포트폴리오 요약 작성 완료 |
+| 10 독립 모의 평가 및 최종 인수 | IN_PROGRESS | 기존 19문항의 모의 평가와 학습자 체크리스트 준비. 직접 재현·설명 및 공식 평가 NOT_VERIFIED |
 
 ## 문서 표준화
 초기 표준화 6종 반영 후 사용자 요청에 따라 AGENTS/README_TEMPLATE/README/mission-profile/progress 5종 갱신. 추적표·공식 원문·백업 유지. 구현·배포·실습은 이번 범위 아님. 다음 작업은 승인된 장별 교안 또는 요청 범위만 수행한다.
@@ -23,7 +23,7 @@
 [표준화 전 진행 기록](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/blob/654b8d08c96e9ced1a44a528450f2635836d1b8a/docs/progress.md). [기존 자료](../backup/).
 
 ## 평가 우선 적용
-[평가 현장 안내](evaluation/EVALUATION_GUIDE.md) · [추적표](evaluation/traceability.md). 사전 설계 19/19, DRAFTED 19/19, 실제 VERIFIED/REPRODUCED/REHEARSED/READY 각 0/19. 문서 범위만 변경했다. 다음 작업은 장별 교안·실습에서 해당 평가 자료를 보완한다.
+[평가 현장 안내](evaluation/EVALUATION_GUIDE.md) · [추적표](evaluation/traceability.md). 문서 표준화 당시 19개 사전 설계를 시작했다. 현재 문항별 기술 자료와 직접 수행 상태는 후속 기록에 있다.
 
 ## 현행 제1장 작성 기록
 
@@ -96,3 +96,123 @@
 - [교안](chapters/12-integration-and-deliverables.md) · [실습](labs/12-integration-and-deliverables.md): 작성 완료. 전체 12/12장 완료.
 - 기존 관제 통합 분기 재시험 6/6 PASS. 평가 연결 B4-1-E17, B4-1-E19. 실제 제출·사용자 숙달 NOT_VERIFIED.
 - 다음: 실제 검증 및 근거 확보(07). 추가 장을 작성하지 않는다.
+
+## MISSION-DEV-20261212-01 수행 내역
+
+공식 12장과 평가 ID 19개를 유지했다. 로컬 `main`의 초기 커밋 `1919ae8`과 기존 미추적 `.venv/`를 보존하고, 원격 `main`의 `c05a4f6b794cd12dc0f690a8f9a232f2359ce1e3`에서 `codex/b4-1-mission-dev-20261212-01`을 만들었다. 시험 대상 구현 커밋은 [c1330f71](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/commit/c1330f71dcbbb17b2febe80af07b1da5b0fed383)이다. 기존 보관 스크립트를 [실행 코드](../bin/monitor.sh)로 옮겨 현행 실습 경로에 맞췄다. [cron 일정](../deploy/agent-admin.crontab)과 재현 시험을 추가했다.
+
+### 시험 명령과 실제 결과
+
+2026-12-12 13:21 KST, Ubuntu 24.04.5 LTS x86_64, Bash 5.2.21. 실제 앱 시험은 Bubblewrap으로 파일시스템·프로세스·네트워크를 분리했다. 격리된 사용자 `agent-admin`(UID 1001)과 임시 로그·cron 저장 경로를 사용했다. CPU·메모리는 그 환경의 `/proc`에서 읽은 값이고 디스크는 격리 환경의 루트 파일시스템이다. 아래 수치는 사용자 VM을 실측한 값으로 사용할 수 없다.
+
+| 명령 | 기대와 실제 결과 | 상태 |
+|---|---|---|
+| `unzip -tq assets/agent-app.zip`, `git hash-object assets/agent-app.zip` | CRC 오류 없음. 기존 기록과 같은 Git blob `a5d6f5c…4f7c43d2e8e4` | PASS |
+| 각 스크립트에 `bash -n`, `shellcheck -x bin/monitor.sh tests/monitor-test.sh tests/monitor-live.sh` | Bash 문법과 ShellCheck 통과 | PASS |
+| `bash tests/monitor-test.sh` | 모의 입력 3건으로 리슨 PID·주소 일치, 20/10/80 경계 및 초과, UFW 상태 파싱 확인. 실제 임시 파일 5건으로 두 줄 누적, 정확한 10 MB 경계, 최대 10개, 동시 쓰기, 심볼릭 링크 거부 확인 | PASS 8/8 |
+| `timeout 30s bash tests/monitor-live.sh` | 제공 x86 실행 파일 부트 5/5 [OK]·`Agent READY`·`0.0.0.0:15034` 리슨. 수동 실행 2회가 로그 2줄을 추가. UFW 조회 불가·메모리 초과 경고에도 기록. 앱이 없는 경우와 앱이 별도 네트워크에서 리슨하는 경우 모두 종료 코드 1, 추가 기록 없음 | PASS 4/4 |
+| 위 실환경 시험 내부의 `crontab -n /agent-admin.crontab` | 격리된 cron 저장 경로에서 문법 통과. 일정 설치 없음 | PASS (문법만) |
+| 공식 문서대로 `AGENT_KEY_PATH`에 `api_keys/t_secret.key`를 지정한 제공 x86 앱 부트 | 2단계 `Key Path Mismatch`. 디렉터리를 지정한 다음 시험에서도 `t_secret.key`만 있으면 3단계 `Missing File: secret.key` | FAIL (공식 표기대로 실행) |
+| SSH·UFW 규칙·역할별 권한·cron 자동 누적·사용자 VM | 복구 콘솔과 관리자 권한이 확보된 전용 다중 계정 실습 VM 미확인. 이번 격리는 사용자 한 명만 매핑하며 SSH·UFW·ACL 도구가 없었다 | NOT_VERIFIED |
+
+공급 바이너리를 고치지 않고, 격리 시험에서 `AGENT_KEY_PATH=/srv/agent-app/api_keys`와 디렉터리 안의 `secret.key`를 사용해 부트를 통과했다. `docs/mission.md` 및 교안의 `t_secret.key` 기재는 보존했다. 실제 사용자 VM 적용 전에 공급 파일과 공식 기재의 불일치를 확인해야 한다. ARM64는 ZIP 무결성만 확인했다.
+
+### 평가 ID별 근거
+
+PASS는 아래의 격리 실행 결과에 한정한다. 사용자 VM과 학습자의 설명·재현은 전 항목 NOT_VERIFIED다.
+
+| 평가 ID | 근거 | 실행 검증 |
+|---|---|---|
+| E01 | SSH 20022와 Root 접속 차단은 전용 VM 필요 | NOT_VERIFIED |
+| E02 | 실제 방화벽 활성·허용/차단 시험 미실행 | NOT_VERIFIED |
+| E03 | 격리 단일 사용자 시험만 수행. 역할 계정 3개와 그룹 2개는 미검증 | NOT_VERIFIED |
+| E04 | 제공 x86 앱 부트 5/5 [OK], READY, TCP 15034. 바이너리가 요구한 키 경로 사용 | PASS |
+| E05 | 실제 앱 정상, 앱 없음과 리슨 없음 각각 종료 1, 두 실패에서 로그 줄 수 유지 | PASS |
+| E06 | 격리 환경의 지정 절대 경로에 포맷과 PID가 일치하는 실제 2줄 | PASS |
+| E07 | 일정 문법만 통과. 실제 매분 실행과 로그 증가는 미검증 | NOT_VERIFIED |
+| E08 | 실제 임시 파일에서 10,000,000바이트 도달 및 초과 시점과 활성 포함 10개 보존 관측 | PASS |
+| E09 | `ps`, `/proc/<pid>/exe`, `ss`의 동일 PID 대조 확인. 설명 실습 미실시 | NOT_VERIFIED |
+| E10 | `/proc/stat`, `/proc/meminfo`, `df -P /` 값과 실제 로그 확보. 설명 실습 미실시 | NOT_VERIFIED |
+| E11 | 설치 명령과 750 검증 방법 준비. 실제 agent-dev 소유 및 agent-admin 실행 조합 미검증 | NOT_VERIFIED |
+| E12 | 실제 회전 결과와 `append_log` 구현 확보. 설명 실습 미실시 | NOT_VERIFIED |
+| E13 | SSH 접속 허용·거부 시연 미실행 | NOT_VERIFIED |
+| E14 | ACL 및 계정별 읽기·쓰기 결과 미확보 | NOT_VERIFIED |
+| E15 | 실제 UFW 조회 불가·메모리 초과 경고 뒤 종료 0과 로그 확인. UFW 비활성 상태는 모의 입력. 설명 실습 미실시 | NOT_VERIFIED |
+| E16 | `>>` 누적 및 실제 기록 2줄 확인. 설명 실습 미실시 | NOT_VERIFIED |
+| E17 | 대상 실행 파일·포트·로그·임계값 코드 위치 연결. 대상 변경 설명 실습 미실시 | NOT_VERIFIED |
+| E18 | 프로세스만 보이는 별도 네트워크에서 리슨 실패 재현. 진단 순서 설명 실습 미실시 | NOT_VERIFIED |
+| E19 | 한도와 회전은 시험으로 확인. 실제 디스크 급증 대응 실습 미실시 | NOT_VERIFIED |
+
+### 전용 실습 VM 실행 및 B4-2 인계
+
+1. [격리 환경과 복구 절차](labs/02-isolated-ubuntu-environment.md)를 먼저 확인한다. SSH, 방화벽, 역할 계정과 ACL은 전용 VM의 콘솔과 복구 스냅샷 확보 후 [제3–5장 실습](labs/03-ssh-and-firewall.md) 기준으로 설정·검증한다. 기존 보안 설정과 일정은 백업한다.
+2. 전용 VM 저장소에서 `bin/monitor.sh`를 `/srv/agent-app/bin/monitor.sh`에 배치한다. 이미 파일이 있으면 해시를 비교하고 백업한 뒤 반영한다. 디렉터리가 준비된 새 경로의 설치 명령은 `sudo -n install -o agent-dev -g agent-core -m 750 bin/monitor.sh /srv/agent-app/bin/monitor.sh`이다. 앱을 같은 `AGENT_HOME`의 최상위에 놓고 실제 앱 환경 변수와 키 파일 요구를 확인한다. 로그 디렉터리는 `agent-admin:agent-core`·`2770`이다. 관제는 UFW 상태 조회만 하며 권한 또는 도구가 없으면 경고를 출력한다.
+3. `sudo -n -u agent-admin /srv/agent-app/bin/monitor.sh`가 성공한 뒤 `sudo -n -u agent-admin crontab -e`로 [등록용 일정](../deploy/agent-admin.crontab)의 작업 한 줄을 추가한다. 기존 일정의 다른 줄을 보존하고 같은 작업을 중복 등록하지 않는다. `crontab -l`과 1~2분 전후의 로그 타임스탬프·줄 수를 비교한다. 회전이 있으면 `.1`도 확인한다. 복구가 필요하면 추가한 한 줄만 제거하고 교체가 있었다면 승인된 백업본을 복원한다.
+4. B4-2에는 실행 조건 `agent-admin`, TCP `15034`, 스크립트 설치 경로, 임계값 `20/10/80%`와 부트·PID·리슨 근거를 함께 인계한다. `/var/log/agent-app/monitor.log`와 존재하는 `.1`~`.9`를 오래된 순으로 보존하고 캡처 시각·시간대·커밋을 기록한다. 공유 환경 정보와 키는 인계 자료에서 제외한다. 종료 코드 `0`은 기록 완료, `1`은 프로세스·포트 상태 실패, `2`는 환경·측정·기록 오류다. 실패 시 정상 표본을 추가하지 않는다.
+
+격리 시험의 실제 로그 일부(UTC, 임시 환경에서 직접 관측):
+
+```text
+[2026-12-12 04:21:35] PID:6 CPU:7.87% MEM:42.49% DISK_USED:0%
+[2026-12-12 04:21:36] PID:6 CPU:7.49% MEM:42.67% DISK_USED:0%
+```
+
+## MISSION-NEXT-20261212-02 후속 수행 내역
+
+시작 기준은 직전 반영 커밋 `1c081fcd9e218fbb426ce401055517f1f04d9583`이다. 기존 관제와 회전 구현을 재개발하지 않았다. 공식 키 파일을 보존하면서 제공 앱에 맞는 환경 변수를 전달하는 [실행 스크립트](../bin/start-agent.sh)와 [전용 VM 검증 절차](../tests/monitor-vm.sh)를 추가했다. 사용자 작업용 `.venv/`, 공식 미션·평가 원문, 교안 12장과 백업을 보존했다.
+
+[요구사항 수행 내역 및 시험 근거](evidence/verification.md)에 실제 시험 명령, 원본 이미지와 복구 조건, 첫 VM의 SSH 준비 오류, 공식 키 파일을 사용하는 실행 조건을 기록했다.
+
+### 실제 시험 결과와 평가 ID
+
+후속 코드 커밋은 [1a40d2c6](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/commit/1a40d2c69cd187250b7e406920152463ae8ddf8d)이다. 2026-12-12 14:04 KST에 시작한 재검증은 전용 Ubuntu 24.04.5 LTS x86_64 VM에서 `bash /mnt/b41/tests/monitor-vm.sh /mnt/b41`로 수행했다. **최종 11 PASS, 0 FAIL**, 검증 종료 코드 0 및 VM 정상 종료를 확인했다. 첫 VM은 `sshd -t`에 필요한 `/run/sshd` 준비가 빠져 1건 실패했다. 환경 준비를 보완하고 새 쓰기 분리 디스크에서 통과했다. 별도 사용자 네임스페이스의 루트 거부 1건, `bash -n`, ShellCheck도 통과했다. 이전 관제 실패 분기와 10 MB·10개 회전 결과는 코드가 동일해 기존 근거를 유지했다.
+
+| 평가 ID | 이번까지 확보한 근거 | 상태 |
+|---|---|---|
+| E01 | SSH TCP 20022만 리슨. 별도 클라이언트 일반 사용자 성공, Root 거부 | PASS |
+| E02 | UFW 기본 인바운드 거부. TCP 20022·15034 접속 성공 및 실제 리슨 중인 TCP 15035 차단 | PASS |
+| E03 | 3개 계정과 2개 그룹의 실제 구성원 확인 | PASS |
+| E04 | 공식 키 파일을 사용해 부트 5단계 및 `Agent READY`, 포트 15034 | PASS |
+| E05 | 기존 실제 정상·프로세스 없음·포트 없음 시험과 이번 VM의 정상 관제 | PASS |
+| E06 | 이번 VM의 지정 경로에 수동 2줄과 자동 1줄 누적 | PASS |
+| E07 | 실제 `agent-admin` cron 실행 및 17초 뒤 로그 2→3줄 | PASS |
+| E08 | 기존 실제 임시 파일에서 10,000,000바이트·10개 회전 | PASS |
+| E09·E10 | 실제 PID·포트 대조와 CPU·메모리·디스크 수집. 사용자 설명 미확인 | NOT_VERIFIED |
+| E11·E14 | 실제 소유자·750·계정별 실행 및 ACL 허용·거부. 사용자 설명 미확인 | NOT_VERIFIED |
+| E12·E16 | 회전·누적 구현과 실측 로그. 사용자 설명 미확인 | NOT_VERIFIED |
+| E13 | 실제 SSH 접속 허용·거부. 위협 모델 설명 미확인 | NOT_VERIFIED |
+| E15 | 실제 UFW 비활성 및 CPU·메모리·디스크 초과에도 기록 성공. 사용자 설명 미확인 | NOT_VERIFIED |
+| E17·E18·E19 | 현행 코드, 포트 부재와 회전 시험 근거. 대상 변경·장애 대응 설명 미확인 | NOT_VERIFIED |
+
+### B4-2 인계 및 남은 확인
+
+- 실행일과 시간대, 실제 부트·리슨·경고·자동 로그 세 줄은 [검증 근거](evidence/verification.md#전용-vm-시험-결과)에 있다. cron은 05:05:50 UTC 등록, 05:06:01 실행, 05:06:06 기록을 남겼다.
+- B4-2에서 사용할 조건은 `agent-admin` 실행, `AGENT_HOME=/srv/agent-app`, TCP 15034, `t_secret.key`와 같은 디렉터리의 `secret.key` 상대 링크, `bin/start-agent.sh`, `agent-dev:agent-core`·750인 `bin/monitor.sh`, `agent-admin` 매분 일정이다. 로그 원본은 `/var/log/agent-app/monitor.log`와 회전분 `.1`~`.9`다.
+- 전용 VM 기준 필수 기술 검증을 완료했다. 사용자 소유 VM의 설치와 직접 재현, 평가 설명·시연은 미확인이다. 제공 프로그램을 직접 시작하면 공식 키 파일명과 환경 변수 기재의 차이가 있으므로 기록한 호환 스크립트로 실행한다.
+
+## MISSION-FINAL-PREP-20261212-03 수행 내역
+
+직전 반영 커밋 `a30888714713e7dbce29da3df3f3cbaeea078ada`에서 기존 작업 브랜치 `codex/b4-1-mission-dev-20261212-01`를 이어 썼다. 기존 관제·cron·앱 실행 코드, 12장과 19개 질문·식별자, B4-2 인계 기록을 보존했다.
+
+| 단계 | 산출물 및 확인 상태 |
+|---|---|
+| 08 기술 자료 | [평가 안내](evaluation/EVALUATION_GUIDE.md), [답변](evaluation/answers.md), [기술 설명](evaluation/explanations.md), [재현 명령](evaluation/reproduction.md), [추가 질문](evaluation/expert-qa.md), [추적표](evaluation/traceability.md)를 연결했다. E01–E08은 기존 기능형 PASS다. E09–E19는 포트·소유권·ACL·cron·자원 수집·누적·회전 근거를 연결했고 학습자의 설명·시연은 NOT_VERIFIED다. |
+| 09 발표 자료 | [슬라이드 10개](presentation/slides.md), [8분 대본](presentation/script.md), [핵심 시연과 저장 기록 대체 경로](presentation/demo.md), [포트폴리오 요약](presentation/portfolio.md)을 작성했다. 실측과 확장 제안의 범위를 표시했다. |
+| 10 학습자 재현 준비 | [기존 문항 19개 모의 평가](evaluation/rehearsal.md)와 [직접 재현 체크리스트](evaluation/checklist.md)를 준비했다. 사용자 수행·독립 최종 인수는 미실시다. |
+
+변경 파일은 `README.md`, `docs/progress.md`, `docs/evaluation/`의 안내·답변·체크리스트·설명·추가 질문·모의 평가·재현 절차·추적표, `docs/evidence/verification.md`, `docs/presentation/`의 슬라이드·대본·시연·포트폴리오 4개다. [전용 VM과 회전·포트 실패 근거](evidence/verification.md)가 발표 및 평가 자료의 증거 원본이다.
+
+### 최종 자료 검사
+
+이번에는 저장된 실행 결과를 인용하고 기능·VM 시험을 반복하지 않았다. 아래 4개는 최종 자료 검사 결과다.
+
+| 검사 명령 또는 방법 | 실제 결과 | 상태 |
+|---|---|---|
+| `git diff --exit-code a3088871 -- AGENTS.md bin deploy tests assets backup docs/mission.md docs/evaluation/criteria.md docs/chapters docs/labs` 및 Python 비교 | 공식 질문·ID 19개, 교안 12장, 11/11·8/19 시험 상태, 기존 B4-2 기록과 코드 유지 | PASS |
+| 변경 Markdown마다 `pandoc -f gfm -t html5` 및 내부 링크 검사 | Markdown 15개 렌더링, 내부 링크와 앵커 766개 확인 | PASS |
+| Bash 코드 블록마다 `bash -n` | 예시 24개 문법 확인 | PASS |
+| Python으로 슬라이드·대본 제목과 시각·실측 로그 대조 | 지정 순서 10개, 대본 8분, 슬라이드에 인용한 두 로그 줄이 기존 VM 기록과 일치 | PASS |
+
+최종 자료 검사 4 PASS, 0 FAIL이다. 사용자 직접 재현과 공식 평가는 NOT_VERIFIED다.
+
+사용자 소유 VM에서의 직접 재현과 설명, 공식 평가가 남아 있다. 학습자는 승인된 격리 VM에서 [재현 체크리스트](evaluation/checklist.md)를 한 차례 직접 수행하고 기록란에 관측 결과를 남긴다.

@@ -2,7 +2,7 @@
 
 컴퓨터가 알아서 자기 상태를 점검하게 만들기 — 리눅스 서버의 보안·권한·자원 관제와 로그 자동화를 학습한다.
 
-> 현재 상태: 문서 표준화 완료 / 실제 구현·실행·평가 답변은 아래 진행 현황 참조. 목표 설계와 실측 성과를 구분한다.
+> Bash 관제 스크립트와 제공 x86 앱의 실행 조건을 검증했다. 전용 Ubuntu VM에서 SSH·방화벽·역할 권한·cron 자동 실행을 확인했다. 사용자 VM의 직접 재현은 미확인이다.
 
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
@@ -28,7 +28,7 @@
 SSH·방화벽·계정/ACL, 환경 변수, Bash 상태 수집, cron 자동 실행 및 로그 보존의 이유와 동작을 설명한다.
 
 ## 05. 구현 현황
-공식 미션 및 평가 원문 확보, 신규 12장 목차 적용. 기존 1~9장 교안 및 monitor.sh는 backup에 보존되어 있고 제공 ZIP은 assets에 존재한다. 새 기준 구현 및 실습·시험은 미검증.
+공식 미션 및 평가 원문과 현행 12장 목차를 유지한다. 관제는 [bin/monitor.sh](bin/monitor.sh), 매분 자동 실행 등록용 일정은 [deploy/agent-admin.crontab](deploy/agent-admin.crontab)에 있다. 제공 앱은 [bin/start-agent.sh](bin/start-agent.sh)를 통해 공식 키 파일 경로를 입력받는다. 격리 시험 결과와 사용자 VM 적용 조건은 진행 기록에서 확인할 수 있다.
 
 [10단계 진행 현황](docs/progress.md)
 
@@ -47,7 +47,7 @@ Linux 격리 환경 → SSH/방화벽 및 계정·권한 → Agent App(TCP 15034
 프로세스 및 포트 확인 실패 시 exit 1; 방화벽 비활성 및 CPU/MEM/DISK 초과는 경고만 출력; 정상 수집값을 타임스탬프·PID와 함께 기록한다.
 
 ## 10. 프로젝트 구조
-[제공 ZIP](assets/agent-app.zip), [기존 관제 스크립트](backup/scripts/monitor.sh), [보관 교안](backup/docs/), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md). 활성 코드와 신규 실습 문서는 후속 단계에서 작성한다.
+[제공 ZIP](assets/agent-app.zip), [현행 관제 스크립트](bin/monitor.sh), [기존 관제 스크립트](backup/scripts/monitor.sh), [보관 교안](backup/docs/), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md).
 
 ## 11. 개발환경
 Ubuntu 22.04 LTS 또는 동등 환경. CPU 아키텍처에 맞는 x86/ARM64 제공 파일 사용. 일반 계정 원칙, 필요한 경우에만 sudo. SSH/방화벽/계정 변경은 격리 VM 및 복구 접속 확보 후 실행.
@@ -60,7 +60,7 @@ git clone https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor.g
 cd codyssey-ai-team-tools-linux-monitor
 ```
 
-[제공 앱 ZIP](assets/agent-app.zip)을 확인한다. 기존 스크립트는 [보관본](backup/scripts/monitor.sh)이며 아직 실행 재검증하지 않았다. 실서비스 또는 공유 시스템에 설정을 바로 적용하지 않는다. 환경 구축부터 제13절 순서로 진행한다.
+관제 및 파일 회전 시험은 저장소에서 `bash tests/monitor-test.sh`로 실행한다. 전용 VM 설치, 제공 앱의 키 경로 조건, cron 적용 및 복구는 [실행 및 인계 기록](docs/progress.md#전용-실습-vm-실행-및-b4-2-인계)을 따른다.
 
 ## 13. 장별 따라하기
 
@@ -183,7 +183,7 @@ cd codyssey-ai-team-tools-linux-monitor
 
 공식 체크리스트 19문항을 원문 순서대로 매핑했다. 문항별 평가 사전 설계 초안 및 학습 장 연결을 반영했다. 실제 구현 근거와 실행·재현은 미검증이다.
 
-[실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변 초안](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 계획](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md). 공식 채점 방식 및 점수는 확인되지 않았다.
+[실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변](docs/evaluation/answers.md) · [기술 설명](docs/evaluation/explanations.md) · [실제 근거](docs/evaluation/evidence.md) · [재현 명령](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md) · [학습자 체크리스트](docs/evaluation/checklist.md). 학습자 숙달과 공식 채점은 미확인이다.
 
 ## 17. 트러블슈팅
 SSH 접속 단절, 앱 포트 충돌, 디렉터리 권한 실패, cron 환경 변수 및 로그 증가 여부를 우선 확인한다. 해결 기록은 실제 실습 후 작성한다.
@@ -192,9 +192,9 @@ SSH 접속 단절, 앱 포트 충돌, 디렉터리 권한 실패, cron 환경 �
 제공 바이너리는 실행 대상이며 Bash 자동화가 핵심이다. Nginx 등 다른 대상에 적용하거나 중앙 로그 관리로 확장하는 것은 제안이며 실제 구현이 아니다.
 
 ## 19. 발표 및 포트폴리오
-시스템 보안 및 인프라 자동화 역량: 실제 설정 검증, 로그 보존 및 운영 장애 대응 근거를 확보한 뒤 포트폴리오로 활용한다.
+실제 전용 VM에서 확인한 SSH·권한·앱 관제·로그 자동화를 발표 자료로 정리했다. 사용자 직접 리허설은 미확인이다.
 
-발표 슬라이드·대본과 실제 리허설은 미작성. 심화 질문은 평가 안내에 초안으로 제공한다. 공개 시 실제 개인 기여·AI 협업·검증 증거 및 교육 자료 재배포 권한을 구분해 기록한다.
+[발표 슬라이드](docs/presentation/slides.md) · [8분 대본](docs/presentation/script.md) · [핵심 시연과 대체 경로](docs/presentation/demo.md) · [포트폴리오 요약](docs/presentation/portfolio.md)
 
 ## 20. 개발 이력 및 참고 자료
 기존 1~9장 교안 및 스크립트를 보존했고 공식 원문·평가 체크리스트를 확보했다. 이번 작업은 문서 표준화이며 실행·개인 기여 검증은 별도다.
