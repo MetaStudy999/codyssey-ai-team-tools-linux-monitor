@@ -1,0 +1,2 @@
+# Add this job once to agent-admin's existing crontab on the isolated lab.
+* * * * * AGENT_HOME=/srv/agent-app /srv/agent-app/bin/monitor.sh
