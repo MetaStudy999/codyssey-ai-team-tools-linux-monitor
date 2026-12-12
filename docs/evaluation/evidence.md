@@ -1,8 +1,8 @@
 # B4-1 문항별 근거 수집 계획
 
-이론 설명은 REFERENCE; 실제 증거는 NOT_VERIFIED. 증거 확보 시 실행 날짜·환경·커밋·파일/함수·명령·기대/실제 출력·경로를 기록하고 변경 영향 시 STALE 처리.
+확보한 근거는 [실행 기록](../progress.md#시험-명령과-실제-결과)의 날짜·환경·커밋·명령에 연결한다. 변경 영향을 받는 근거는 STALE로 표시한다.
 
-[공식 평가](criteria.md) · [추적표](traceability.md) · [평가 현장 안내](EVALUATION_GUIDE.md). 모든 내용은 개발 전 사전 설계(DRAFTED), 실행 미검증(NOT_VERIFIED)이다.
+[공식 평가](criteria.md) · [추적표](traceability.md) · [평가 현장 안내](EVALUATION_GUIDE.md). 코드와 격리 실행 근거를 아래에 표시했다. 사용자 VM과 학습자 직접 재현은 NOT_VERIFIED다.
 
 ## B4-1-E01
 
@@ -42,7 +42,7 @@
 
 **원문/시험:** B4-1-R05 / B4-1-T05 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** 제공 x86 바이너리 부트 5/5 [OK], READY, `agent-admin`(UID 1001)의 TCP 15034 리슨을 확인했다. 바이너리는 키 디렉터리와 `secret.key`를 요구했다. [격리 부트 시험](../../tests/monitor-live.sh) · [공식 표기와의 차이](../progress.md#시험-명령과-실제-결과). 격리 실행 PASS.
 
 ## B4-1-E05
 
@@ -52,7 +52,7 @@
 
 **원문/시험:** B4-1-R07 / B4-1-T07 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** [현행 코드](../../bin/monitor.sh)로 정상 실행 후, 앱 종료와 별도 네트워크에서 리슨하는 앱을 각각 검증했다. 두 실패는 종료 1이며 로그를 추가하지 않았다. [격리 시험](../../tests/monitor-live.sh). 격리 실행 PASS.
 
 ## B4-1-E06
 
@@ -62,7 +62,7 @@
 
 **원문/시험:** B4-1-R09 / B4-1-T09 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** 관제를 수동 2회 실행해 `/var/log/agent-app/monitor.log`에 시간·PID·CPU·MEM·DISK_USED 형식의 두 줄을 확인했다. [실제 로그](../progress.md#전용-실습-vm-실행-및-b4-2-인계). 격리 실행 PASS.
 
 ## B4-1-E07
 
@@ -72,7 +72,7 @@
 
 **원문/시험:** B4-1-R10 / B4-1-T10 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** [매분 일정](../../deploy/agent-admin.crontab)을 격리된 `crontab -n`에서 검사했다. 실제 예약 실행과 1~2분 뒤 로그 증가는 NOT_VERIFIED.
 
 ## B4-1-E08
 
@@ -82,7 +82,7 @@
 
 **원문/시험:** B4-1-R09 / B4-1-T09 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** [회전 시험](../../tests/monitor-test.sh)에서 실제 임시 파일을 10,000,000바이트까지 채우고, 다음 줄에서 회전하고, 활성 파일 포함 10개까지 유지하는 동작을 확인했다. 격리 시험 PASS.
 
 ## B4-1-E09
 
@@ -92,7 +92,7 @@
 
 **원문/시험:** B4-1-R07 / B4-1-T07 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** [find_app_pids와 find_listener_pid](../../bin/monitor.sh)는 `ps`, `/proc/<pid>/exe`, `ss`에서 같은 대상의 PID를 확인한다. [정상 리슨 시험](../../tests/monitor-live.sh). 설명 실습 NOT_VERIFIED.
 
 ## B4-1-E10
 
@@ -102,7 +102,7 @@
 
 **원문/시험:** B4-1-R08 / B4-1-T08; B4-1-R09 / B4-1-T09 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** [현행 코드](../../bin/monitor.sh)는 `/proc/stat` 두 표본, `/proc/meminfo`의 가용 메모리, `df -P /`의 루트 사용률을 사용한다. [실측 로그](../progress.md#전용-실습-vm-실행-및-b4-2-인계). 설명 실습 NOT_VERIFIED.
 
 ## B4-1-E11
 
@@ -112,7 +112,7 @@
 
 **원문/시험:** B4-1-R06 / B4-1-T06 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** [전용 VM 설치 명령](../progress.md#전용-실습-vm-실행-및-b4-2-인계)에 `agent-dev:agent-core` 및 750을 지정했다. 격리 시험의 파일은 단일 매핑 사용자 소유이며 실제 역할별 권한은 NOT_VERIFIED.
 
 ## B4-1-E12
 
@@ -122,7 +122,7 @@
 
 **원문/시험:** B4-1-R09 / B4-1-T09 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** [append_log](../../bin/monitor.sh)가 파일 잠금 후 새 줄을 포함한 크기를 판정한다. [10 MB·10개 시험](../../tests/monitor-test.sh). 설명 실습 NOT_VERIFIED.
 
 ## B4-1-E13
 
@@ -152,7 +152,7 @@
 
 **원문/시험:** B4-1-R08 / B4-1-T08 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** 실제 로그에서 UFW 상태 확인 불가와 메모리 초과 경고 후 실행이 이어졌다. UFW 비활성 및 모든 임계값 경계는 [모의 입력](../../tests/monitor-test.sh)으로 확인했다. 실제 UFW 비활성·설명 실습 NOT_VERIFIED.
 
 ## B4-1-E16
 
@@ -162,7 +162,7 @@
 
 **원문/시험:** B4-1-R09 / B4-1-T09 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** [append_log](../../bin/monitor.sh)가 `>>`로 기록하며, [실제 두 번 누적](../progress.md#전용-실습-vm-실행-및-b4-2-인계)을 확인했다. 설명 실습 NOT_VERIFIED.
 
 ## B4-1-E17
 
@@ -172,7 +172,7 @@
 
 **원문/시험:** B4-1-R07 / B4-1-T07; B4-1-R08 / B4-1-T08; B4-1-R09 / B4-1-T09 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** [현행 코드](../../bin/monitor.sh)의 `app_path`, `AGENT_PORT`, `LOG_DIR`, 세 임계값이 변경 검토 지점이다. 대상 변경 설명 실습 NOT_VERIFIED.
 
 ## B4-1-E18
 
@@ -182,7 +182,7 @@
 
 **원문/시험:** B4-1-R05 / B4-1-T05; B4-1-R07 / B4-1-T07 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** [격리 시험](../../tests/monitor-live.sh)이 프로세스는 보이지만 같은 네트워크에서 리슨하지 않는 경우를 재현했다. 포트 오류와 종료 1을 확인했다. 원인 판별 설명 실습 NOT_VERIFIED.
 
 ## B4-1-E19
 
@@ -192,4 +192,4 @@
 
 **원문/시험:** B4-1-R09 / B4-1-T09 · [추적표](traceability.md)
 
-**실제 코드·로그·캡처:** 미확인 / NOT_VERIFIED.
+**실제 코드·로그·캡처:** [회전 시험](../../tests/monitor-test.sh)에서 크기·개수·동시 쓰기를 확인했다. 디스크 급증을 일으키는 운영 대응 실습은 NOT_VERIFIED.

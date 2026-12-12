@@ -2,7 +2,7 @@
 
 컴퓨터가 알아서 자기 상태를 점검하게 만들기 — 리눅스 서버의 보안·권한·자원 관제와 로그 자동화를 학습한다.
 
-> 현재 상태: 문서 표준화 완료 / 실제 구현·실행·평가 답변은 아래 진행 현황 참조. 목표 설계와 실측 성과를 구분한다.
+> Bash 관제 스크립트 구현, 격리 Linux에서 제공 x86 앱과 관제 동작 확인. 사용자 VM의 SSH·방화벽·역할 권한·cron 자동 실행은 미검증.
 
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
@@ -28,7 +28,7 @@
 SSH·방화벽·계정/ACL, 환경 변수, Bash 상태 수집, cron 자동 실행 및 로그 보존의 이유와 동작을 설명한다.
 
 ## 05. 구현 현황
-공식 미션 및 평가 원문 확보, 신규 12장 목차 적용. 기존 1~9장 교안 및 monitor.sh는 backup에 보존되어 있고 제공 ZIP은 assets에 존재한다. 새 기준 구현 및 실습·시험은 미검증.
+공식 미션 및 평가 원문과 현행 12장 목차를 유지한다. 관제는 [bin/monitor.sh](bin/monitor.sh), 매분 자동 실행 등록용 일정은 [deploy/agent-admin.crontab](deploy/agent-admin.crontab)에 있다. 격리 시험 결과와 사용자 VM 적용 조건은 진행 기록에서 확인할 수 있다.
 
 [10단계 진행 현황](docs/progress.md)
 
@@ -47,7 +47,7 @@ Linux 격리 환경 → SSH/방화벽 및 계정·권한 → Agent App(TCP 15034
 프로세스 및 포트 확인 실패 시 exit 1; 방화벽 비활성 및 CPU/MEM/DISK 초과는 경고만 출력; 정상 수집값을 타임스탬프·PID와 함께 기록한다.
 
 ## 10. 프로젝트 구조
-[제공 ZIP](assets/agent-app.zip), [기존 관제 스크립트](backup/scripts/monitor.sh), [보관 교안](backup/docs/), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md). 활성 코드와 신규 실습 문서는 후속 단계에서 작성한다.
+[제공 ZIP](assets/agent-app.zip), [현행 관제 스크립트](bin/monitor.sh), [기존 관제 스크립트](backup/scripts/monitor.sh), [보관 교안](backup/docs/), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md).
 
 ## 11. 개발환경
 Ubuntu 22.04 LTS 또는 동등 환경. CPU 아키텍처에 맞는 x86/ARM64 제공 파일 사용. 일반 계정 원칙, 필요한 경우에만 sudo. SSH/방화벽/계정 변경은 격리 VM 및 복구 접속 확보 후 실행.
@@ -60,7 +60,7 @@ git clone https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor.g
 cd codyssey-ai-team-tools-linux-monitor
 ```
 
-[제공 앱 ZIP](assets/agent-app.zip)을 확인한다. 기존 스크립트는 [보관본](backup/scripts/monitor.sh)이며 아직 실행 재검증하지 않았다. 실서비스 또는 공유 시스템에 설정을 바로 적용하지 않는다. 환경 구축부터 제13절 순서로 진행한다.
+관제 및 파일 회전 시험은 저장소에서 `bash tests/monitor-test.sh`로 실행한다. 전용 VM 설치, 제공 앱의 키 경로 조건, cron 적용 및 복구는 [실행 및 인계 기록](docs/progress.md#전용-실습-vm-실행-및-b4-2-인계)을 따른다.
 
 ## 13. 장별 따라하기
 
