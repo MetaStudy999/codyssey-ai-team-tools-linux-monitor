@@ -183,7 +183,7 @@ cd codyssey-ai-team-tools-linux-monitor
 
 공식 체크리스트 19문항을 원문 순서대로 매핑했다. 문항별 평가 사전 설계 초안 및 학습 장 연결을 반영했다. 실제 구현 근거와 실행·재현은 미검증이다.
 
-[실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변 초안](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 계획](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md). 공식 채점 방식 및 점수는 확인되지 않았다.
+[실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변](docs/evaluation/answers.md) · [기술 설명](docs/evaluation/explanations.md) · [실제 근거](docs/evaluation/evidence.md) · [재현 명령](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md) · [학습자 체크리스트](docs/evaluation/checklist.md). 학습자 숙달과 공식 채점은 미확인이다.
 
 ## 17. 트러블슈팅
 SSH 접속 단절, 앱 포트 충돌, 디렉터리 권한 실패, cron 환경 변수 및 로그 증가 여부를 우선 확인한다. 해결 기록은 실제 실습 후 작성한다.
@@ -192,9 +192,9 @@ SSH 접속 단절, 앱 포트 충돌, 디렉터리 권한 실패, cron 환경 �
 제공 바이너리는 실행 대상이며 Bash 자동화가 핵심이다. Nginx 등 다른 대상에 적용하거나 중앙 로그 관리로 확장하는 것은 제안이며 실제 구현이 아니다.
 
 ## 19. 발표 및 포트폴리오
-시스템 보안 및 인프라 자동화 역량: 실제 설정 검증, 로그 보존 및 운영 장애 대응 근거를 확보한 뒤 포트폴리오로 활용한다.
+실제 전용 VM에서 확인한 SSH·권한·앱 관제·로그 자동화를 발표 자료로 정리했다. 사용자 직접 리허설은 미확인이다.
 
-발표 슬라이드·대본과 실제 리허설은 미작성. 심화 질문은 평가 안내에 초안으로 제공한다. 공개 시 실제 개인 기여·AI 협업·검증 증거 및 교육 자료 재배포 권한을 구분해 기록한다.
+[발표 슬라이드](docs/presentation/slides.md) · [8분 대본](docs/presentation/script.md) · [핵심 시연과 대체 경로](docs/presentation/demo.md) · [포트폴리오 요약](docs/presentation/portfolio.md)
 
 ## 20. 개발 이력 및 참고 자료
 기존 1~9장 교안 및 스크립트를 보존했고 공식 원문·평가 체크리스트를 확보했다. 이번 작업은 문서 표준화이며 실행·개인 기여 검증은 별도다.

@@ -1,7 +1,7 @@
 # B4-1 진행 관리
 
 - 기준: 2026-12-12 문서 표준화 V1.3.0. [미션](mission.md) · [평가 원문](evaluation/criteria.md) · [추적표](evaluation/traceability.md) · [README](../README.md).
-- 과거 14장 고정 조건 취소, 신규 12장으로 재설계. 공식 미션·평가 원문 및 백업 보존. 제공 ZIP 존재; 파일/앱 실행 미검증. 문서 완료와 실제 기능·학습자 이해도는 별개.
+- 현행 12장과 평가 문항 19개를 유지한다. 제공 x86 앱과 필수 기능 검증은 전용 VM 기준이다. 학습자 직접 재현과 공식 채점은 미확인이다.
 
 | 단계 | 상태 | 근거 |
 |---|---|---|
@@ -12,9 +12,9 @@
 | 05 장별 따라하기 교안 | COMPLETE | 현행 12장 중 제1~12장 작성 완료 (12/12); 기존 자료 유지 |
 | 06 장별 실습 및 개발 | DONE | 교안 12/12 유지. 관제·cron·공식 키 파일 호환 실행과 전용 VM 적용 확인 |
 | 07 실제 검증 및 근거 확보 | DONE | 격리 시험과 전용 Ubuntu VM에서 필수 요구사항 11/11 확인. 증거 8종과 재현 명령 기록 |
-| 08 평가 대응 자료 최종 완성 | IN_PROGRESS | 기능 검증 PASS 8/19, 설명·시연 항목 NOT_VERIFIED 11/19. 사용자 직접 재현·숙달은 19/19 미확인 |
-| 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
-| 10 독립 모의 평가 및 최종 인수 | TODO | 사용자 수행 미실시 |
+| 08 평가 대응 자료 최종 완성 | DONE | 19/19 답변·기술 설명·코드·실제 근거·재현 명령 연결. 기능형 시험 8/19 PASS, 설명·시연 11/19 NOT_VERIFIED 유지 |
+| 09 발표 및 포트폴리오 제작 | DONE | 발표 슬라이드 10개, 8분 대본, 시연과 대체 경로, 포트폴리오 요약 작성 완료 |
+| 10 독립 모의 평가 및 최종 인수 | IN_PROGRESS | 기존 19문항의 모의 평가와 학습자 체크리스트 준비. 직접 재현·설명 및 공식 평가 NOT_VERIFIED |
 
 ## 문서 표준화
 초기 표준화 6종 반영 후 사용자 요청에 따라 AGENTS/README_TEMPLATE/README/mission-profile/progress 5종 갱신. 추적표·공식 원문·백업 유지. 구현·배포·실습은 이번 범위 아님. 다음 작업은 승인된 장별 교안 또는 요청 범위만 수행한다.
@@ -23,7 +23,7 @@
 [표준화 전 진행 기록](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/blob/654b8d08c96e9ced1a44a528450f2635836d1b8a/docs/progress.md). [기존 자료](../backup/).
 
 ## 평가 우선 적용
-[평가 현장 안내](evaluation/EVALUATION_GUIDE.md) · [추적표](evaluation/traceability.md). 사전 설계 19/19, DRAFTED 19/19, 실제 VERIFIED/REPRODUCED/REHEARSED/READY 각 0/19. 문서 범위만 변경했다. 다음 작업은 장별 교안·실습에서 해당 평가 자료를 보완한다.
+[평가 현장 안내](evaluation/EVALUATION_GUIDE.md) · [추적표](evaluation/traceability.md). 문서 표준화 당시 19개 사전 설계를 시작했다. 현재 문항별 기술 자료와 직접 수행 상태는 후속 기록에 있다.
 
 ## 현행 제1장 작성 기록
 
@@ -189,3 +189,30 @@ PASS는 아래의 격리 실행 결과에 한정한다. 사용자 VM과 학습�
 - 실행일과 시간대, 실제 부트·리슨·경고·자동 로그 세 줄은 [검증 근거](evidence/verification.md#전용-vm-시험-결과)에 있다. cron은 05:05:50 UTC 등록, 05:06:01 실행, 05:06:06 기록을 남겼다.
 - B4-2에서 사용할 조건은 `agent-admin` 실행, `AGENT_HOME=/srv/agent-app`, TCP 15034, `t_secret.key`와 같은 디렉터리의 `secret.key` 상대 링크, `bin/start-agent.sh`, `agent-dev:agent-core`·750인 `bin/monitor.sh`, `agent-admin` 매분 일정이다. 로그 원본은 `/var/log/agent-app/monitor.log`와 회전분 `.1`~`.9`다.
 - 전용 VM 기준 필수 기술 검증을 완료했다. 사용자 소유 VM의 설치와 직접 재현, 평가 설명·시연은 미확인이다. 제공 프로그램을 직접 시작하면 공식 키 파일명과 환경 변수 기재의 차이가 있으므로 기록한 호환 스크립트로 실행한다.
+
+## MISSION-FINAL-PREP-20261212-03 수행 내역
+
+직전 반영 커밋 `a30888714713e7dbce29da3df3f3cbaeea078ada`에서 기존 작업 브랜치 `codex/b4-1-mission-dev-20261212-01`를 이어 썼다. 기존 관제·cron·앱 실행 코드, 12장과 19개 질문·식별자, B4-2 인계 기록을 보존했다.
+
+| 단계 | 산출물 및 확인 상태 |
+|---|---|
+| 08 기술 자료 | [평가 안내](evaluation/EVALUATION_GUIDE.md), [답변](evaluation/answers.md), [기술 설명](evaluation/explanations.md), [재현 명령](evaluation/reproduction.md), [추가 질문](evaluation/expert-qa.md), [추적표](evaluation/traceability.md)를 연결했다. E01–E08은 기존 기능형 PASS다. E09–E19는 포트·소유권·ACL·cron·자원 수집·누적·회전 근거를 연결했고 학습자의 설명·시연은 NOT_VERIFIED다. |
+| 09 발표 자료 | [슬라이드 10개](presentation/slides.md), [8분 대본](presentation/script.md), [핵심 시연과 저장 기록 대체 경로](presentation/demo.md), [포트폴리오 요약](presentation/portfolio.md)을 작성했다. 실측과 확장 제안의 범위를 표시했다. |
+| 10 학습자 재현 준비 | [기존 문항 19개 모의 평가](evaluation/rehearsal.md)와 [직접 재현 체크리스트](evaluation/checklist.md)를 준비했다. 사용자 수행·독립 최종 인수는 미실시다. |
+
+변경 파일은 `README.md`, `docs/progress.md`, `docs/evaluation/`의 안내·답변·체크리스트·설명·추가 질문·모의 평가·재현 절차·추적표, `docs/evidence/verification.md`, `docs/presentation/`의 슬라이드·대본·시연·포트폴리오 4개다. [전용 VM과 회전·포트 실패 근거](evidence/verification.md)가 발표 및 평가 자료의 증거 원본이다.
+
+### 최종 자료 검사
+
+이번에는 저장된 실행 결과를 인용하고 기능·VM 시험을 반복하지 않았다. 아래 4개는 최종 자료 검사 결과다.
+
+| 검사 명령 또는 방법 | 실제 결과 | 상태 |
+|---|---|---|
+| `git diff --exit-code a3088871 -- AGENTS.md bin deploy tests assets backup docs/mission.md docs/evaluation/criteria.md docs/chapters docs/labs` 및 Python 비교 | 공식 질문·ID 19개, 교안 12장, 11/11·8/19 시험 상태, 기존 B4-2 기록과 코드 유지 | PASS |
+| 변경 Markdown마다 `pandoc -f gfm -t html5` 및 내부 링크 검사 | Markdown 15개 렌더링, 내부 링크와 앵커 766개 확인 | PASS |
+| Bash 코드 블록마다 `bash -n` | 예시 24개 문법 확인 | PASS |
+| Python으로 슬라이드·대본 제목과 시각·실측 로그 대조 | 지정 순서 10개, 대본 8분, 슬라이드에 인용한 두 로그 줄이 기존 VM 기록과 일치 | PASS |
+
+최종 자료 검사 4 PASS, 0 FAIL이다. 사용자 직접 재현과 공식 평가는 NOT_VERIFIED다.
+
+사용자 소유 VM에서의 직접 재현과 설명, 공식 평가가 남아 있다. 학습자는 승인된 격리 VM에서 [재현 체크리스트](evaluation/checklist.md)를 한 차례 직접 수행하고 기록란에 관측 결과를 남긴다.
