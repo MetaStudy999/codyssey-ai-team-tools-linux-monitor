@@ -2,7 +2,7 @@
 
 컴퓨터가 알아서 자기 상태를 점검하게 만들기 — 리눅스 서버의 보안·권한·자원 관제와 로그 자동화를 학습한다.
 
-> Bash 관제 스크립트 구현, 격리 Linux에서 제공 x86 앱과 관제 동작 확인. 사용자 VM의 SSH·방화벽·역할 권한·cron 자동 실행은 미검증.
+> Bash 관제 스크립트와 제공 x86 앱의 실행 조건을 검증했다. 전용 Ubuntu VM에서 SSH·방화벽·역할 권한·cron 자동 실행을 확인했다. 사용자 VM의 직접 재현은 미확인이다.
 
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
@@ -28,7 +28,7 @@
 SSH·방화벽·계정/ACL, 환경 변수, Bash 상태 수집, cron 자동 실행 및 로그 보존의 이유와 동작을 설명한다.
 
 ## 05. 구현 현황
-공식 미션 및 평가 원문과 현행 12장 목차를 유지한다. 관제는 [bin/monitor.sh](bin/monitor.sh), 매분 자동 실행 등록용 일정은 [deploy/agent-admin.crontab](deploy/agent-admin.crontab)에 있다. 격리 시험 결과와 사용자 VM 적용 조건은 진행 기록에서 확인할 수 있다.
+공식 미션 및 평가 원문과 현행 12장 목차를 유지한다. 관제는 [bin/monitor.sh](bin/monitor.sh), 매분 자동 실행 등록용 일정은 [deploy/agent-admin.crontab](deploy/agent-admin.crontab)에 있다. 제공 앱은 [bin/start-agent.sh](bin/start-agent.sh)를 통해 공식 키 파일 경로를 입력받는다. 격리 시험 결과와 사용자 VM 적용 조건은 진행 기록에서 확인할 수 있다.
 
 [10단계 진행 현황](docs/progress.md)
 
