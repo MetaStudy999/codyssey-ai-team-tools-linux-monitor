@@ -6,7 +6,7 @@
 
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
-[통합 개선 로드맵](ROADMAP.md) · [설계·함수 책임](docs/architecture/design.md) · [통합 운영 안내](docs/operations.md) · [평가·코드·발표 연결](docs/evaluation/code-map.md) · [최종 인수 점검](docs/evaluation/final-handoff.md)
+[통합 개선 로드맵](ROADMAP.md) · [설계·함수 책임](docs/architecture/design.md) · [통합 운영 안내](docs/operations.md) · [평가·코드·발표 연결](docs/evaluation/code-map.md) · [최종 인수 점검](docs/evaluation/final-handoff.md) · **[제출용 요구사항 수행 내역서](docs/submission/final-report.md)** · [발표·평가 최종 점검](docs/submission/presentation-review.md)
 
 ## 01. 프로젝트 소개
 컴퓨터가 알아서 자기 상태를 점검하게 만들기 — 리눅스 서버의 보안·권한·자원 관제와 로그 자동화를 학습한다.
@@ -38,7 +38,7 @@ SSH·방화벽·계정/ACL, 환경 변수, Bash 상태 수집, cron 자동 실�
 필수: SSH 20022 및 Root 접속 차단, TCP 20022/15034 방화벽, 3계정/2그룹 및 권한, 앱 시작 점검, monitor.sh, 로그 10MB/10개 및 매분 cron. 선택: report.sh와 시간 기반 로그 보존.
 
 ## 07. 기술 스택
-Ubuntu 22.04 LTS 또는 동등 환경, Bash, SSH, UFW 또는 firewalld(택1), ACL, cron; logrotate 또는 스크립트. 실제 선택은 실습 단계에서 검증한다.
+Ubuntu 22.04 LTS 또는 동등 환경, Bash, SSH, UFW 또는 firewalld(택1), ACL, cron; logrotate 또는 스크립트. 전용 VM에서는 UFW와 Bash의 자체 로그 회전을 사용하여 검증했다.
 
 ## 08. 시스템 아키텍처
 **현재 기본 구현:** 격리 Linux 환경에서 SSH·방화벽과 권한을 설정하고 제공 Agent App(TCP 15034)을 기동한다. agent-admin의 매분 cron이 monitor.sh를 실행하여 프로세스·포트·자원 상태를 확인하고 정상 표본을 monitor.log에 기록한다.
@@ -89,7 +89,7 @@ bash tests/improvement-test.sh
 
 ### 제1장. 미션 이해와 서버 운영 설계
 
-[제1장 따라하기 교안](docs/chapters/01-mission-and-operations.md) · [제1장 실습](docs/labs/01-mission-and-operations.md) — 문서 작성 완료, 실제 실습 미검증.
+[제1장 따라하기 교안](docs/chapters/01-mission-and-operations.md) · [제1장 실습](docs/labs/01-mission-and-operations.md) — 문서 작성 완료, 사용자 직접 실습 미검증.
 
 - 1.1 미션 목표 및 필수 제출물
 - 1.2 장애 대응에서 로그·권한·보안의 역할
@@ -97,7 +97,7 @@ bash tests/improvement-test.sh
 
 ### 제2장. 격리 Ubuntu 실습 환경 구축
 
-[제2장 따라하기 교안](docs/chapters/02-isolated-ubuntu-environment.md) · [제2장 실습](docs/labs/02-isolated-ubuntu-environment.md) — 문서 작성 완료, 실제 실습 미검증.
+[제2장 따라하기 교안](docs/chapters/02-isolated-ubuntu-environment.md) · [제2장 실습](docs/labs/02-isolated-ubuntu-environment.md) — 문서 작성 완료, 사용자 직접 실습 미검증.
 
 - 2.1 Ubuntu 22.04 LTS 또는 동등 환경 및 CPU 아키텍처 확인
 - 2.2 실습 VM/컨테이너와 운영 호스트 분리
@@ -106,7 +106,7 @@ bash tests/improvement-test.sh
 
 ### 제3장. SSH 보안과 방화벽 구성
 
-[제3장 따라하기 교안](docs/chapters/03-ssh-and-firewall.md) · [제3장 실습](docs/labs/03-ssh-and-firewall.md) — 문서 작성 완료, 실제 실습 미검증.
+[제3장 따라하기 교안](docs/chapters/03-ssh-and-firewall.md) · [제3장 실습](docs/labs/03-ssh-and-firewall.md) — 문서 작성 완료, 사용자 직접 실습 미검증.
 
 - 3.1 SSH와 포트·리스닝·Root 원격 로그인 원리
 - 3.2 SSH 20022 및 Root 차단 설정·검증
@@ -115,7 +115,7 @@ bash tests/improvement-test.sh
 
 ### 제4장. 역할 기반 사용자·그룹 구성
 
-[제4장 따라하기 교안](docs/chapters/04-users-and-groups.md) · [제4장 실습](docs/labs/04-users-and-groups.md) — 문서 완료, 실제 환경 미검증.
+[제4장 따라하기 교안](docs/chapters/04-users-and-groups.md) · [제4장 실습](docs/labs/04-users-and-groups.md) — 문서 완료, 사용자 환경 미검증.
 
 - 4.1 Linux UID/GID와 최소 권한
 - 4.2 agent-admin/dev/test 및 agent-common/core 생성
@@ -123,7 +123,7 @@ bash tests/improvement-test.sh
 
 ### 제5장. 디렉터리와 접근 제어
 
-[제5장 따라하기 교안](docs/chapters/05-directory-and-access-control.md) · [제5장 실습](docs/labs/05-directory-and-access-control.md) — 문서 완료, 실제 환경 미검증.
+[제5장 따라하기 교안](docs/chapters/05-directory-and-access-control.md) · [제5장 실습](docs/labs/05-directory-and-access-control.md) — 문서 완료, 사용자 환경 미검증.
 
 - 5.1 AGENT_HOME 및 upload_files/api_keys/로그 디렉터리
 - 5.2 소유자·그룹·모드·ACL의 차이
@@ -131,7 +131,7 @@ bash tests/improvement-test.sh
 
 ### 제6장. 제공 앱 실행 및 부트 점검
 
-[제6장 따라하기 교안](docs/chapters/06-agent-boot-check.md) · [제6장 실습](docs/labs/06-agent-boot-check.md) — 문서 완료, 실제 환경 미검증.
+[제6장 따라하기 교안](docs/chapters/06-agent-boot-check.md) · [제6장 실습](docs/labs/06-agent-boot-check.md) — 문서 완료, 사용자 환경 미검증.
 
 - 6.1 agent-app.zip 및 아키텍처별 실행 파일 확인
 - 6.2 AGENT_HOME/PORT/UPLOAD_DIR/KEY_PATH/LOG_DIR 및 t_secret.key 구성
@@ -157,7 +157,7 @@ bash tests/improvement-test.sh
 
 ### 제9장. 로그 누적 및 용량 관리
 
-[제9장 따라하기 교안](docs/chapters/09-log-append-and-rotation.md) · [제9장 실습](docs/labs/09-log-append-and-rotation.md) — Bash 독립 시험 8/8 PASS, 실제 환경 미검증.
+[제9장 따라하기 교안](docs/chapters/09-log-append-and-rotation.md) · [제9장 실습](docs/labs/09-log-append-and-rotation.md) — Bash 독립 시험 8/8 PASS, 사용자 환경 미검증.
 
 - 9.1 시간·PID·자원 수치 로그 형식
 - 9.2 리다이렉션 >와 >>의 차이
@@ -166,7 +166,7 @@ bash tests/improvement-test.sh
 
 ### 제10장. cron 자동 실행과 운영 검증
 
-[제10장 따라하기 교안](docs/chapters/10-cron-and-operational-verification.md) · [제10장 실습](docs/labs/10-cron-and-operational-verification.md) — 독립 통합 분기 6/6 PASS, 실제 cron 미검증.
+[제10장 따라하기 교안](docs/chapters/10-cron-and-operational-verification.md) · [제10장 실습](docs/labs/10-cron-and-operational-verification.md) — 기존 전용 VM에서 매분 cron 확인, 사용자 환경 재현 미검증.
 
 - 10.1 cron/crontab·실행 계정·환경 변수
 - 10.2 agent-admin 매분 실행 등록 및 경로 확인
@@ -195,7 +195,7 @@ bash tests/improvement-test.sh
 저장된 2026-12-12 전용 VM 실측: SSH/방화벽/계정 권한 → Boot Sequence 5단계 및 Agent READY → 포트·monitor.sh → cron 로그 증가. [시연 절차와 대체 기록](docs/presentation/demo.md). 신규 사용자 시연은 미검증.
 
 ## 15. 기능 시험 및 검증
-기존 전용 VM에서 필수 11/11 PASS를 기록했다. 2026-12-16 개선 후보의 관제 시험 8/8, 보조 도구 시험 6/6에 실제 시스템 로그 전달 시험 2/2를 추가했다. [GitHub Actions #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49628682047)에서 16개 PASS를 확인했다. 로그 전달은 임시 GitHub Ubuntu 환경에서 가상 관제 출력과 실제 logger/journal을 사용한 결과이며 사용자 VM 전체 재시험은 아니다.
+기존 전용 VM에서 필수 11/11 PASS를 기록했다. 2026-12-16 개선 후보의 관제 시험 8/8, 보조 도구 시험 6/6에 실제 시스템 로그 전달 시험 2/2를 추가했다. [개발 브랜치 Actions #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49628682047) 및 [main 병합 후 Actions #4](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49631987702)에서 각각 16개 PASS를 확인했다. 로그 전달은 임시 GitHub Ubuntu 환경에서 가상 관제 출력과 실제 logger/journal을 사용한 결과이며 사용자 VM 전체 재시험은 아니다.
 
 [기존 VM 증거](docs/evidence/verification.md) · [이번 시험 기록](docs/evidence/improvement-verification.md) · [요구사항·시험 추적표](docs/evaluation/traceability.md).
 
@@ -218,6 +218,6 @@ SSH 접속 단절, 앱 포트 충돌, 디렉터리 권한 실패, cron 환경 �
 [발표 슬라이드](docs/presentation/slides.md) · [8분 대본](docs/presentation/script.md) · [핵심 시연과 대체 경로](docs/presentation/demo.md) · [포트폴리오 요약](docs/presentation/portfolio.md)
 
 ## 20. 개발 이력 및 참고 자료
-기존 1~9장 교안 및 스크립트를 보존했고 공식 원문·평가 체크리스트를 확보했다. 이번 작업은 문서 표준화이며 실행·개인 기여 검증은 별도다.
+기존 1~9장 교안 및 스크립트를 보존했고 공식 원문·평가 체크리스트를 확보했다. [main 병합 커밋 5982fab](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/commit/5982fab724bd5efa9c358655f85e775d3810d7fe)에서 기술 개선과 자동 시험을 완료했다. 사용자 직접 실습·개인 기여·공식 채점은 별도 확인한다.
 
 [Git 이력](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/commits/main/) · [원본 백업](backup/) · [이전 목차 원본(참고)](backup/README.md) · [공통 운영 지침](AGENTS.md). 기술 선택 기록·라이선스·사용자 직접 수행 기록은 확인 후 반영한다.

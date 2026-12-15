@@ -1,5 +1,7 @@
 # B4-1 실전 평가 현장 안내
 
+[제출용 요구사항 수행 내역서](../submission/final-report.md) · [발표·평가 최종 점검](../submission/presentation-review.md). 기존 공식 원문·19문항 상태는 동일하며 사용자 직접 재현·공식 평가는 미확인이다.
+
 공식 ID로 검색한 뒤 짧은 답변, 실제 코드·근거, 재현 순으로 제시한다. 전용 VM과 격리 시험에서 필수 요구사항 11/11, 기능형 시험 E01–E08의 8/19를 확인했다. E09–E19의 설명·시연과 학습자의 직접 수행·공식 채점은 NOT_VERIFIED다.
 
 [공식 평가 원문](criteria.md) · [평가 추적표](traceability.md) · [전용 VM 근거](../evidence/verification.md) · [모의 평가](rehearsal.md) · [재현 체크리스트](checklist.md)

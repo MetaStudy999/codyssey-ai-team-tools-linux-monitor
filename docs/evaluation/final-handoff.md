@@ -8,7 +8,7 @@
 |---|---|---|
 | 이전 전용 Ubuntu VM | 필수 11/11 PASS | [VM 실측](../evidence/verification.md#전용-vm-시험-결과) |
 | 공식 기능형 평가 | E01~E08 기존 8 PASS | [공식 문항 추적표](traceability.md) |
-| 개선 코드의 GitHub 자동 시험 | 기존 8 + 신규 6 + 실제 journal 2 = 16 PASS | [CI #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49628682047) |
+| 개선 코드 및 main 병합 후 GitHub 자동 시험 | 기존 8 + 신규 6 + 실제 journal 2 = 16 PASS | [CI #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49628682047) · [main CI #4](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49631987702) |
 | 사용자 소유 VM 및 학습자 설명 | NOT_VERIFIED | [사용자 체크리스트](checklist.md) |
 
 시험의 분모와 환경이 다르므로 결과를 합산하여 공식 평가 점수를 만들지 않는다.
@@ -28,7 +28,7 @@ git rev-parse HEAD
 bash bin/check-config.sh
 ```
 
-현재 변경이 있거나 개발 브랜치와 버전이 다르면 기존 작업을 보존하고 검토한다. 강제 초기화 금지. check-config.sh는 설정 계약만 조회한다.
+현재 변경이 있거나 [검증된 main 커밋](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/commit/5982fab724bd5efa9c358655f85e775d3810d7fe)과 버전이 다르면 기존 작업을 보존하고 검토한다. 강제 초기화 금지. check-config.sh는 설정 계약만 조회한다.
 
 ### 2-2. 이미 실행 중인 서비스 상태 확인
 
@@ -65,4 +65,4 @@ sudo -n -u agent-admin tail -n 3 /var/log/agent-app/monitor.log
 - 기술 개선 및 GitHub 자동 시험: 완료.
 - 사용자가 직접 VM 조회 및 기능 재현을 기록하고 E09~E19 설명·시연을 수행한 경우에만 [학습자 체크리스트](checklist.md)를 갱신한다.
 - 실제 키 값·토큰·비밀번호·개인 정보는 공유하지 않는다. 공식 채점은 평가기관 결과가 나왔을 때 별도 기록한다.
-- main 병합 및 운영 환경 반영은 별도 승인 범위다.
+- main 기술 개선 병합과 해당 자동 검증은 완료했다. [제출 내역서](../submission/final-report.md)와 [발표·평가 점검](../submission/presentation-review.md)을 준비했다. 사용자 환경 변경·실제 제출 및 공식 평가는 별도 확인한다.

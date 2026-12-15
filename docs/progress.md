@@ -233,3 +233,10 @@ PASS는 아래의 격리 실행 결과에 한정한다. 사용자 VM과 학습�
 - [실제 로그 전달 근거](evidence/improvement-verification.md#kp10-후속-실제-시스템-로그-검증) 및 [최종 인수 점검](evaluation/final-handoff.md) 추가. 시험 출력은 가상의 관제 메시지이며 시스템 로그 API의 실제 동작을 시험한 것이다.
 - 개발 브랜치의 기술 개선·CI 검증 범위는 완료한다. 사용자 소유 VM 실행과 관찰 기록, E09~E19 설명·시연, 공식 평가는 NOT_VERIFIED다.
 - 제공 애플리케이션, 기존 관제 로직, 운영 환경, 데이터 및 기본 브랜치는 변경하지 않는다.
+
+## 2026-12-16 최종 병합 및 제출 준비
+
+- 사용자 승인에 따라 [PR #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/pull/2)를 main에 병합했다. 병합 커밋 [5982fab](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/commit/5982fab724bd5efa9c358655f85e775d3810d7fe), 개발 브랜치와 병합 트리 일치, 삭제 파일 0개. [main CI #4](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49631987702) 실제 로그 16 PASS.
+- [제출용 요구사항 수행 내역서](submission/final-report.md)에 공식 증거 8종과 당시 설정·확인 명령, 고정 버전의 관제 소스 링크, 이전 VM 및 main 자동 시험을 구분해 연결했다.
+- [발표·평가 최종 점검](submission/presentation-review.md): 평가 자료 10종에서 각 E01~E19를 확인했고 발표 10장과 대본 제목·순서 일치, 00:00~08:00 연속 시간 배분 확인. 사용자 실제 답변/발표는 미검증이다.
+- 기술 자료와 문서 준비는 완료한다. 사용자가 직접 수행한 환경·증거·기여·공식 평가 및 제출 결과는 미확인으로 유지한다. 기존 소스·공식 미션/평가 원문·12장 교안·12장 실습 및 발표 원고와 대본은 변경하지 않는다.
