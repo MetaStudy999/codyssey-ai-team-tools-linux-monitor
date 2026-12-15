@@ -55,3 +55,11 @@ PASS actual journal contains the unique warning and error
 - 실제 제공 앱/SSH/UFW/ACL/cron 재시험 및 사용자 VM에서의 새 도구 설치: 미실시.
 - ShellCheck: 해당 환경에 설치되지 않았으며 시스템 전역 설치를 하지 않았다.
 - 실제 운영 데이터, 설정, 로그 삭제·변경 없음. 공식 평가 19문항의 기존 상태와 사용자 직접 수행 미확인 상태 유지.
+
+## main 병합과 병합 후 시험
+
+- [PR #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/pull/2) 병합 완료. 개발 브랜치와 병합 결과 전체 파일 트리 SHA가 일치함(2282752984a0a56e24f72ffb805c2265f6f23575).
+- 병합 커밋: [5982fab724bd5efa9c358655f85e775d3810d7fe](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/commit/5982fab724bd5efa9c358655f85e775d3810d7fe).
+- [main CI #4 / 실행 49631987702](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49631987702), 작업 [152855301936](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49631987702/job/152855301936): completed / success. 작업 로그에서 PASS 줄 16개를 확인했다(기존 8, 개선 6, 실제 journal 2).
+- 해당 작업의 마지막 PASS 시각: 2026-12-15 19:49:56 UTC (한국시간 2026-12-16 04:49:56).
+- 사용자 VM·학습자 발표·공식 제출 및 채점은 미검증 상태를 유지한다. [최종 제출용 수행 내역서](../submission/final-report.md).
