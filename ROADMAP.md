@@ -11,11 +11,11 @@
 | KP03 | 관제/런처 핵심 로직 변경 없이 한글 설명과 함수 지도 보완 | DONE (코드 주석·문서) |
 | KP04 | [설정 예시](config/mission.env.example) 및 읽기 전용 사전 점검, 불일치 거부 시험 | DONE (도구·격리 시험); 실제 운영 적용 미확인 |
 | KP05 | [통합 운영 절차](docs/operations.md)와 기존 일정을 보존한 선택 진단 도구 | DONE (도구·문서); 사용자 VM 설치 NOT_VERIFIED |
-| KP06 | 경고/오류 별도 시스템 로그 전달, 기존 종료 코드 보존, 권한·복구 안내 | DONE (모의 logger 시험); 실제 VM 전달 NOT_VERIFIED |
+| KP06 | 경고/오류 별도 시스템 로그 전달, 기존 종료 코드 보존, 권한·복구 안내 | DONE (모의 및 실제 GitHub 호스팅 Ubuntu journal 시험); 사용자 VM 전달 NOT_VERIFIED |
 | KP07 | 기존 8건·신규 6건 시험과 Bash 문법 검사, 읽기 전용 CI 구성 | DONE (격리 시험 및 [GitHub Actions 성공](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49580758108)) |
 | KP08 | 기존 교안 12장/실습 12장 보존, 평가·함수·장별 지식 지도 | DONE (문서) |
 | KP09 | [19문항 코드·발표 연결표](docs/evaluation/code-map.md), 발표 10장 보존 | DONE (문서); 사용자 설명·시연 NOT_VERIFIED |
-| KP10 | 기존/신규 격리 시험 및 변경 범위 확인, 최종 사용자 인수 | IN_PROGRESS (사용자 VM·공식 평가 NOT_VERIFIED) |
+| KP10 | 기존/신규 시험 16건 및 실제 journal 확인, 변경 범위와 최종 인수 절차 | 기술 검증 DONE (GitHub Actions); 사용자 VM·직접 설명·공식 평가 NOT_VERIFIED |
 
 ## 변경하지 않는 공식 계약
 
@@ -27,7 +27,7 @@
 
 ## 다음 작업
 
-1. 승인된 격리 VM에서 [실습·운영 절차](docs/operations.md)를 1회 재현한다.
-2. 신규 선택 진단 도구의 실제 시스템 로그 전달을 확인한다. 기존 일정은 그대로 유지하며 자동 적용하지 않는다.
-3. [19문항 리허설](docs/evaluation/rehearsal.md)로 E09~E19 설명·시연을 확인한 후 최종 인수를 기록한다.
+1. [최종 인수 및 발표 점검](docs/evaluation/final-handoff.md)을 사용하여 승인된 격리 VM에서 [실습·운영 절차](docs/operations.md)를 1회 재현한다.
+2. 신규 선택 진단 도구의 실제 시스템 로그 전달은 [GitHub Actions #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49628682047)에서 가상 관제 출력과 실제 logger/journal을 사용해 확인했다. 사용자 VM에서의 적용·전달은 별도로 확인한다. 기존 일정은 그대로 유지하며 자동 적용하지 않는다.
+3. [19문항 리허설](docs/evaluation/rehearsal.md)로 E09~E19 설명·시연을 확인한 후 최종 사용자 인수를 기록한다.
 4. 통계 report.sh와 시간 기반 압축·삭제는 공식 선택 과제다. 운영 정책과 실제 대상 경로의 별도 검증 전에는 제품 기능으로 추가하지 않는다.

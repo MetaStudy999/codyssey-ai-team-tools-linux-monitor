@@ -26,7 +26,7 @@ PASS measurement failure exit 2 preserved (fixture)
 PASS unavailable logger does not mask monitor failure (fixture)
 ```
 
-설정 검사에서는 기본 및 대체 절대 앱 경로와 포트·로그·키·업로드·임계값 충돌을 확인했다. 진단 도구는 가짜 관제 스크립트와 모의 logger를 사용했다. 실제 저널 전달을 검증한 것은 아니다.
+설정 검사에서는 기본 및 대체 절대 앱 경로와 포트·로그·키·업로드·임계값 충돌을 확인했다. 첫 신규 시험은 가짜 관제 스크립트와 모의 logger를 사용했다. 실제 저널 전달은 아래 후속 GitHub 시험에서 확인했다.
 
 ## GitHub Actions 원격 시험
 
@@ -34,6 +34,21 @@ PASS unavailable logger does not mask monitor failure (fixture)
 - [워크플로 실행 49580758108](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49580758108), GitHub 호스팅 Ubuntu 24.04 설정, 작업 bash-tests: completed / success.
 - 확인된 단계: Bash syntax, Existing monitor tests, Configuration and diagnostic tests 모두 success. 실제 앱 또는 사용자 VM을 건드리지 않는 격리 시험이다.
 - 이 검증 기록의 후속 커밋은 문서만 바꾸며 시험한 코드·워크플로는 동일하다.
+
+## KP10 후속 실제 시스템 로그 검증
+
+- 시험 대상 커밋: fd39764823d9fa361997f0863f106b02fb8a2853
+- [GitHub Actions #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49628682047), 작업 [bash-tests](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49628682047/job/152843445137).
+- GitHub 호스팅 일회용 Ubuntu 24.04에서 기존 8개 + 개선 6개 + 실제 journal 시험 2개 PASS 출력, 작업 성공.
+- 신규 [diagnostic-journal-test.sh](../../tests/diagnostic-journal-test.sh)는 임시 관제 스크립트로 경고/오류 및 exit 1을 발생시킨다. 실제 logger를 실행하고 해당 고유 시험 식별자가 포함된 두 메시지를 journalctl에서 확인한다. sudo는 읽기 전용 journal 조회에만 사용한다.
+- 실제 작업 로그의 출력 (2026-12-15 19:33:44 UTC, 한국시간 2026-12-16 04:33:44):
+
+```text
+PASS actual logger invoked; monitor exit 1 preserved
+PASS actual journal contains the unique warning and error
+```
+
+제공 앱·사용자 VM 실행을 뜻하지 않는다. 임시 실행기에서만 수행했고 기존 cron·관제 소스·설치 경로·운영 데이터는 변경하지 않았다. [최종 사용자 인수 절차](../evaluation/final-handoff.md)에 남은 사용자 재현과 설명·시연을 정리했다.
 
 ## 검증 범위 밖
 

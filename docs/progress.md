@@ -226,3 +226,10 @@ PASS는 아래의 격리 실행 결과에 한정한다. 사용자 VM과 학습�
 - 기존 시험 8/8, 신규 격리 시험 6/6, Bash 문법 확인. [실제 시험 기록](evidence/improvement-verification.md). [GitHub Actions #1](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49580758108)도 성공했다. 실제 사용자 Ubuntu VM 운영 적용은 별도로 확인한다.
 - KP10의 사용자 VM 직접 재현, 실제 시스템 로그 전달 및 E09~E19 설명·시연, 독립 최종 인수·공식 평가 NOT_VERIFIED. 기존 VM 검증은 과거 기록이며 새 VM 검증으로 보고하지 않는다.
 - 별도 실제 개발 실행기 또는 독립 평가팀은 사용하지 않았다. ChatGPT가 요청 분석·구현·격리 시험·자료 검토를 순차 수행했다.
+
+### KP10 기술 검증 및 인수 준비
+
+- GitHub 호스팅 Ubuntu 24.04의 실제 logger/journal 전달 확인을 CI에 추가했다. [GitHub Actions #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49628682047)에서 기존 8건·신규 6건·실제 journal 2건(합계 16 PASS)을 작업 로그에서 확인했다.
+- [실제 로그 전달 근거](evidence/improvement-verification.md#kp10-후속-실제-시스템-로그-검증) 및 [최종 인수 점검](evaluation/final-handoff.md) 추가. 시험 출력은 가상의 관제 메시지이며 시스템 로그 API의 실제 동작을 시험한 것이다.
+- 개발 브랜치의 기술 개선·CI 검증 범위는 완료한다. 사용자 소유 VM 실행과 관찰 기록, E09~E19 설명·시연, 공식 평가는 NOT_VERIFIED다.
+- 제공 애플리케이션, 기존 관제 로직, 운영 환경, 데이터 및 기본 브랜치는 변경하지 않는다.

@@ -6,7 +6,7 @@
 
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
-[통합 개선 로드맵](ROADMAP.md) · [설계·함수 책임](docs/architecture/design.md) · [통합 운영 안내](docs/operations.md) · [평가·코드·발표 연결](docs/evaluation/code-map.md)
+[통합 개선 로드맵](ROADMAP.md) · [설계·함수 책임](docs/architecture/design.md) · [통합 운영 안내](docs/operations.md) · [평가·코드·발표 연결](docs/evaluation/code-map.md) · [최종 인수 점검](docs/evaluation/final-handoff.md)
 
 ## 01. 프로젝트 소개
 컴퓨터가 알아서 자기 상태를 점검하게 만들기 — 리눅스 서버의 보안·권한·자원 관제와 로그 자동화를 학습한다.
@@ -195,7 +195,7 @@ bash tests/improvement-test.sh
 저장된 2026-12-12 전용 VM 실측: SSH/방화벽/계정 권한 → Boot Sequence 5단계 및 Agent READY → 포트·monitor.sh → cron 로그 증가. [시연 절차와 대체 기록](docs/presentation/demo.md). 신규 사용자 시연은 미검증.
 
 ## 15. 기능 시험 및 검증
-기존 전용 VM에서 필수 11/11 PASS를 기록했다. 2026-12-16 개선 후보의 기존 관제 시험 8/8 및 새 보조 도구 시험 6/6을 별도 격리 환경에서 확인했다. [GitHub Actions](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49580758108)에서도 문법·기존·신규 시험 단계가 모두 성공했다. 이 결과는 사용자 VM 전체 시험이나 실제 시스템 로그 전달을 뜻하지 않는다.
+기존 전용 VM에서 필수 11/11 PASS를 기록했다. 2026-12-16 개선 후보의 관제 시험 8/8, 보조 도구 시험 6/6에 실제 시스템 로그 전달 시험 2/2를 추가했다. [GitHub Actions #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49628682047)에서 16개 PASS를 확인했다. 로그 전달은 임시 GitHub Ubuntu 환경에서 가상 관제 출력과 실제 logger/journal을 사용한 결과이며 사용자 VM 전체 재시험은 아니다.
 
 [기존 VM 증거](docs/evidence/verification.md) · [이번 시험 기록](docs/evidence/improvement-verification.md) · [요구사항·시험 추적표](docs/evaluation/traceability.md).
 
