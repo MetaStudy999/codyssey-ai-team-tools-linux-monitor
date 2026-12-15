@@ -1,0 +1,26 @@
+name: B4-1 Bash quality
+on:
+  push:
+    paths: ['bin/**', 'tests/**', 'config/**', 'deploy/**', '.github/workflows/quality.yml']
+  pull_request:
+    paths: ['bin/**', 'tests/**', 'config/**', 'deploy/**', '.github/workflows/quality.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bash-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Bash syntax
+        run: |
+          for script in bin/*.sh tests/*.sh; do bash -n "$script" || exit 1; done
+      - name: Existing monitor tests
+        run: bash tests/monitor-test.sh
+      - name: Configuration and diagnostic tests
+        run: bash tests/improvement-test.sh
+      - name: Actual diagnostic journal delivery (GitHub-hosted runner only)
+        run: bash tests/diagnostic-journal-test.sh
+      # The journal test uses sudo only to read its own tagged test messages.
+      # No installation, account/firewall changes, external app execution, VM test or deploy.

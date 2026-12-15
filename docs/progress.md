@@ -216,3 +216,20 @@ PASS는 아래의 격리 실행 결과에 한정한다. 사용자 VM과 학습�
 최종 자료 검사 4 PASS, 0 FAIL이다. 사용자 직접 재현과 공식 평가는 NOT_VERIFIED다.
 
 사용자 소유 VM에서의 직접 재현과 설명, 공식 평가가 남아 있다. 학습자는 승인된 격리 VM에서 [재현 체크리스트](evaluation/checklist.md)를 한 차례 직접 수행하고 기록란에 관측 결과를 남긴다.
+
+## 2026-12-16 B4-1 통합 개선
+
+기준 개발 커밋 543b5d87959b5e8393d955706219f5fa8ca74c2d. 사용자 요청으로 [KP01~KP10 로드맵](../ROADMAP.md)을 수립하고 승인된 보완 범위를 반영했다. 기존 12장·19문항·공식 원문·배포 경로·backup·제공 ZIP과 검증 원본을 보존한다. 관제·앱 실행은 한글 주석만 수정했으며 기본 cron은 바꾸지 않았다.
+
+- [통합 설계·함수 지도](architecture/design.md), [운영·장애 대응 안내](operations.md), [평가·코드·발표 연결](evaluation/code-map.md).
+- 환경 변수 계약 점검과 선택 진단 전달을 별도 실행 도구로 추가. 공식 설정값과 로그 형식, 0/1/2 상태를 유지한다.
+- 기존 시험 8/8, 신규 격리 시험 6/6, Bash 문법 확인. [실제 시험 기록](evidence/improvement-verification.md). [GitHub Actions #1](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49580758108)도 성공했다. 실제 사용자 Ubuntu VM 운영 적용은 별도로 확인한다.
+- KP10의 사용자 VM 직접 재현, 실제 시스템 로그 전달 및 E09~E19 설명·시연, 독립 최종 인수·공식 평가 NOT_VERIFIED. 기존 VM 검증은 과거 기록이며 새 VM 검증으로 보고하지 않는다.
+- 별도 실제 개발 실행기 또는 독립 평가팀은 사용하지 않았다. ChatGPT가 요청 분석·구현·격리 시험·자료 검토를 순차 수행했다.
+
+### KP10 기술 검증 및 인수 준비
+
+- GitHub 호스팅 Ubuntu 24.04의 실제 logger/journal 전달 확인을 CI에 추가했다. [GitHub Actions #2](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49628682047)에서 기존 8건·신규 6건·실제 journal 2건(합계 16 PASS)을 작업 로그에서 확인했다.
+- [실제 로그 전달 근거](evidence/improvement-verification.md#kp10-후속-실제-시스템-로그-검증) 및 [최종 인수 점검](evaluation/final-handoff.md) 추가. 시험 출력은 가상의 관제 메시지이며 시스템 로그 API의 실제 동작을 시험한 것이다.
+- 개발 브랜치의 기술 개선·CI 검증 범위는 완료한다. 사용자 소유 VM 실행과 관찰 기록, E09~E19 설명·시연, 공식 평가는 NOT_VERIFIED다.
+- 제공 애플리케이션, 기존 관제 로직, 운영 환경, 데이터 및 기본 브랜치는 변경하지 않는다.

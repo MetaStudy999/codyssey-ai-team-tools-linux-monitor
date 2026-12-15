@@ -1,5 +1,7 @@
 # B4-1 요구사항·평가·검증 추적표
 
+[평가 문항별 함수·학습 장·발표 연결 지도](code-map.md) · [개선 도구의 별도 시험 기록](../evidence/improvement-verification.md). 기존 19개 문항 및 과거 시험 상태는 변경하지 않는다.
+
 [공식 요구사항](../mission.md) · [공식 평가 원문](criteria.md). 내부 ID이며 공식 배점이 아니다. 요구사항은 원문 절 단위로 묶었으며 세부 조건은 원문을 우선한다. 표의 PASS는 [직전 격리 시험](../progress.md#시험-명령과-실제-결과)과 [후속 전용 VM 시험](../evidence/verification.md#전용-vm-시험-결과)에 한정한다. 사용자 VM 재현, 설명·시연과 공식 채점은 모두 NOT_VERIFIED다. 기술 자료 상태는 준비한 문서의 상태를 뜻한다. 기존 [보관 코드](../../backup/scripts/monitor.sh)와 현행 [실행 코드](../../bin/monitor.sh)를 보존한다.
 
 ## 필수 요구사항 및 시험 계획

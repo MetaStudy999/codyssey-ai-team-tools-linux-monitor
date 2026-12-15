@@ -1,5 +1,5 @@
 #!/bin/bash
-# B4-1 monitor, based on the preserved backup/scripts/monitor.sh.
+# B4-1 관제: 정상 동작 확인 → 자원 측정 → 경고 → 정상 표본 누적. 기존 백업 코드를 기반으로 한다.
 set -u
 set -o pipefail
 export LC_ALL=C
@@ -12,10 +12,10 @@ MEM_LIMIT=10
 DISK_LIMIT=80
 LOG_DIR=/var/log/agent-app
 
-fail_health() { printf '[ERROR] %s\n' "$*" >&2; return 1; }
-fail_measure() { printf '[ERROR] %s\n' "$*" >&2; return 2; }
+fail_health() { printf '[ERROR] %s\n' "$*" >&2; return 1; } # 앱/포트 비정상: E05
+fail_measure() { printf '[ERROR] %s\n' "$*" >&2; return 2; } # 실행 환경·측정·기록 오류
 
-app_path() {
+app_path() { # CPU 구조에 맞는 제공 앱의 경로를 반환한다.
   case "$(uname -m)" in
     x86_64) printf '%s\n' "$AGENT_HOME/agent-app-linux-x86" ;;
     aarch64|arm64) printf '%s\n' "$AGENT_HOME/agent-app-linux-arm64" ;;
@@ -23,7 +23,7 @@ app_path() {
   esac
 }
 
-find_app_pids() {
+find_app_pids() { # 실행 계정과 실제 실행 파일이 일치하는 프로세스 ID를 찾는다.
   local expected="$1" pid exe pids
   pids=$(ps -u agent-admin -o pid=) || return 1
   while read -r pid; do
@@ -34,7 +34,7 @@ find_app_pids() {
   return 0
 }
 
-find_listener_pid() {
+find_listener_pid() { # 지정 주소·포트와 실제 소켓 소유 프로세스 ID를 대조한다.
   local lines="$1" candidates="$2" pid
   # Match exact IPv4 wildcard listener and its actual owner PID.
   while read -r pid; do
@@ -50,7 +50,7 @@ find_listener_pid() {
   return 1
 }
 
-firewall_state() {
+firewall_state() { # UFW 활성/비활성/확인 불가를 구분한다. 정책은 변경하지 않는다.
   local output
   # Optional exact read-only sudo permission; never activate/change UFW here.
   output=$(sudo -n -- /usr/sbin/ufw status 2>/dev/null) || {
@@ -76,7 +76,7 @@ cpu_sample() {
   } END { if (!found) exit 1 }' /proc/stat
 }
 
-cpu_percent() {
+cpu_percent() { # 두 시점의 CPU 누적값 차이를 사용률(%)로 변환한다.
   local t1 i1 t2 i2
   read -r t1 i1 < <(cpu_sample)
   [[ "${t1:-}" =~ ^[0-9]+$ && "${i1:-}" =~ ^[0-9]+$ ]] || return 1
@@ -90,7 +90,7 @@ cpu_percent() {
   }'
 }
 
-mem_percent() {
+mem_percent() { # 전체 메모리 중 사용 가능한 메모리를 제외한 비율을 구한다.
   awk '
     $1=="MemTotal:" {total=$2; got_total=1}
     $1=="MemAvailable:" {available=$2; got_available=1}
@@ -101,20 +101,20 @@ mem_percent() {
   ' /proc/meminfo
 }
 
-disk_percent() {
+disk_percent() { # 루트 파티션(/) 사용률을 정수로 읽는다.
   df -P / | awk 'NR==2 && $5 ~ /^[0-9]+%$/ {
     sub(/%$/, "", $5); print $5; found=1
   } END { if (!found) exit 1 }'
 }
 
-warn_if_over() {
+warn_if_over() { # 임계값과 같을 때는 정상, 초과할 때만 경고한다.
   local label="$1" value="$2" limit="$3"
   awk -v label="$label" -v value="$value" -v limit="$limit" '
     BEGIN { if (value + 0 > limit + 0) printf "[WARNING] %s %.10g%% > %s%%\n", label, value, limit }
   '
 }
 
-# Append one successful sample; active file + nine archives = ten log files.
+# 정상 표본 한 줄을 안전하게 추가한다. 활성 파일 1개 + 이전 파일 9개 = 최대 10개.
 append_log() (
   local dir="$1" line="$2" limit="${3:-10000000}"
   local log lock expected_group p size bytes i
@@ -177,7 +177,7 @@ append_log() (
   printf '%s\n' "$line" >> "$log" || return 1
 )
 
-main() {
+main() { # 공식 계정 검사부터 정상 로그 누적까지 관제 순서를 제어한다.
   local expected candidates listeners pid fw cpu mem disk timestamp record
   if [[ "$(uname -s)" != Linux || "$(id -u)" == 0 || "$(id -un)" != agent-admin ]]; then
     fail_measure "Run on the Linux lab as non-root agent-admin"; return 2

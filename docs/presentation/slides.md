@@ -1,6 +1,6 @@
 # B4-1 Linux Monitor 발표 슬라이드
 
-발표 기준 시간은 8분이다. [발표 대본](script.md) · [핵심 시연](demo.md) · [검증 원본](../evidence/verification.md)
+발표 기준 시간은 8분이다. [발표 대본](script.md) · [핵심 시연](demo.md) · [검증 원본](../evidence/verification.md) · [평가·코드·슬라이드 연결 지도](../evaluation/code-map.md)
 
 ## 01. 미션 목표
 
@@ -62,6 +62,8 @@ flowchart LR
 | 설명·시연 | E09–E19 근거·재현 자료 준비. 학습자 수행과 공식 채점 미확인 |
 
 [공식 증거 8종](../evidence/verification.md#공식-증거-8종과-소스) · [평가 문항별 근거](../evaluation/traceability.md#평가-문항별-추적-원문-순서)
+
+위 수치는 2026-12-12 기존 시험 기록이다. 2026-12-16의 보조 도구 개선은 [별도 격리 시험 기록](../evidence/improvement-verification.md)을 참고하며, 공식 문항의 추가 PASS 또는 실제 VM 재검증으로 합산하지 않는다.
 
 ## 07. 문제 해결
 
