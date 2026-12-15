@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bridge the mission's key-file setting to the unmodified supplied app.
+# 공식 키 파일 경로를 제공 앱이 요구하는 디렉터리 방식으로 연결한다. 앱 원본은 수정하지 않는다.
 set -euo pipefail
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 

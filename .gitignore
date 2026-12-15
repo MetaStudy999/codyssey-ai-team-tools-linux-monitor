@@ -1,0 +1,10 @@
+# 로컬 설정과 실제 인증 파일은 저장소에 올리지 않는다.
+.env
+.env.*
+!.env.example
+api_keys/
+*.key
+*.pem
+*.log
+*.log.[1-9]
+.monitor.lock

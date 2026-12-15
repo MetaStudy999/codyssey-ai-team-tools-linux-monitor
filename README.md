@@ -6,6 +6,8 @@
 
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
+[통합 개선 로드맵](ROADMAP.md) · [설계·함수 책임](docs/architecture/design.md) · [통합 운영 안내](docs/operations.md) · [평가·코드·발표 연결](docs/evaluation/code-map.md)
+
 ## 01. 프로젝트 소개
 컴퓨터가 알아서 자기 상태를 점검하게 만들기 — 리눅스 서버의 보안·권한·자원 관제와 로그 자동화를 학습한다.
 
@@ -39,15 +41,26 @@ SSH·방화벽·계정/ACL, 환경 변수, Bash 상태 수집, cron 자동 실�
 Ubuntu 22.04 LTS 또는 동등 환경, Bash, SSH, UFW 또는 firewalld(택1), ACL, cron; logrotate 또는 스크립트. 실제 선택은 실습 단계에서 검증한다.
 
 ## 08. 시스템 아키텍처
-**목표 설계(실제 구현 아님):**
+**현재 기본 구현:** 격리 Linux 환경에서 SSH·방화벽과 권한을 설정하고 제공 Agent App(TCP 15034)을 기동한다. agent-admin의 매분 cron이 monitor.sh를 실행하여 프로세스·포트·자원 상태를 확인하고 정상 표본을 monitor.log에 기록한다.
 
-Linux 격리 환경 → SSH/방화벽 및 계정·권한 → Agent App(TCP 15034) → monitor.sh → monitor.log → cron 매분 실행·로그 관리.
+[실제 구조와 선택 진단 흐름](docs/architecture/design.md#1-시스템의-책임과-흐름). 사전 설정 점검과 별도 시스템 로그 진단은 추가 보조 도구이며 기존 cron은 그대로다.
 
 ## 09. 내부 동작 원리
 프로세스 및 포트 확인 실패 시 exit 1; 방화벽 비활성 및 CPU/MEM/DISK 초과는 경고만 출력; 정상 수집값을 타임스탬프·PID와 함께 기록한다.
 
 ## 10. 프로젝트 구조
 [제공 ZIP](assets/agent-app.zip), [현행 관제 스크립트](bin/monitor.sh), [기존 관제 스크립트](backup/scripts/monitor.sh), [보관 교안](backup/docs/), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md).
+
+| 위치 | 책임 |
+|---|---|
+| bin/ | 기존 관제·앱 실행 및 선택 사전 점검·진단 |
+| config/ | [공식 환경 설정 예시](config/mission.env.example) |
+| deploy/ | 기존 매분 cron 설정 |
+| tests/ | 기능·격리·VM 시험 및 [개선 도구 시험](tests/improvement-test.sh) |
+| docs/ | 설계·운영·교육·평가·증거·발표 |
+| assets/·backup/ | 제공 원본 및 기존 자료 보존 |
+
+[파일별 책임과 함수 지도](docs/architecture/design.md#2-저장소와-파일-책임)
 
 ## 11. 개발환경
 Ubuntu 22.04 LTS 또는 동등 환경. CPU 아키텍처에 맞는 x86/ARM64 제공 파일 사용. 일반 계정 원칙, 필요한 경우에만 sudo. SSH/방화벽/계정 변경은 격리 VM 및 복구 접속 확보 후 실행.
@@ -60,11 +73,19 @@ git clone https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor.g
 cd codyssey-ai-team-tools-linux-monitor
 ```
 
-관제 및 파일 회전 시험은 저장소에서 `bash tests/monitor-test.sh`로 실행한다. 전용 VM 설치, 제공 앱의 키 경로 조건, cron 적용 및 복구는 [실행 및 인계 기록](docs/progress.md#전용-실습-vm-실행-및-b4-2-인계)을 따른다.
+저장소 루트에서 확인한다. 시스템 설정을 변경하지 않는다.
+
+```bash
+bash bin/check-config.sh
+bash tests/monitor-test.sh
+bash tests/improvement-test.sh
+```
+
+첫 명령은 환경 변수 계약 검사이고 나머지는 격리 임시 파일/모의 데이터 시험이다. 전용 VM 설치, 제공 앱의 키 경로 조건, cron 적용 및 복구는 [실행 및 인계 기록](docs/progress.md#전용-실습-vm-실행-및-b4-2-인계)과 [통합 운영 안내](docs/operations.md)를 따른다.
 
 ## 13. 장별 따라하기
 
-공식 미션 및 평가항목을 근거로 새롭게 구성한 12장 학습 목차이다. 과거 자료는 [원본 백업](backup/)에서 참고하며 신규 교안·실습은 아직 작성하지 않았다. 공식 평가 질문 원문은 별도 평가 문서에 유지한다.
+공식 미션 및 평가항목을 근거로 구성한 12장 학습 목차이다. 기존 교안 12장과 실습 12장의 작성 완료 상태를 유지하고 실제 사용자 재현과 구분한다. 과거 자료는 [원본 백업](backup/)에서 참고한다. 공식 평가 질문 원문은 별도 평가 문서에 유지한다.
 
 ### 제1장. 미션 이해와 서버 운영 설계
 
@@ -171,22 +192,22 @@ cd codyssey-ai-team-tools-linux-monitor
 - 12.4 실습 환경 복구 및 미션 4-2 관제 자료 인계
 
 ## 14. 실행 화면 및 시연
-예정: SSH/방화벽/계정 권한 → Boot Sequence 5단계 및 Agent READY → 포트·monitor.sh → cron 로그 증가. 실제 캡처·시연 미검증.
+저장된 2026-12-12 전용 VM 실측: SSH/방화벽/계정 권한 → Boot Sequence 5단계 및 Agent READY → 포트·monitor.sh → cron 로그 증가. [시연 절차와 대체 기록](docs/presentation/demo.md). 신규 사용자 시연은 미검증.
 
 ## 15. 기능 시험 및 검증
-계정별 접근 성공/차단, SSH 및 포트 정책, 앱 시작 및 종료, 프로세스·포트 비정상 시 exit 1, CPU>20%·MEM>10%·DISK>80% 경고, 로그 누적·회전·cron 실행을 검증할 계획이다.
+기존 전용 VM에서 필수 11/11 PASS를 기록했다. 2026-12-16 개선 후보의 기존 관제 시험 8/8 및 새 보조 도구 시험 6/6을 별도 격리 환경에서 확인했다. 이 결과는 사용자 VM 전체 시험이나 실제 시스템 로그 전달을 뜻하지 않는다.
 
-[요구사항·시험 추적표](docs/evaluation/traceability.md). 시험 계획과 실제 결과를 구분한다. 현재 실행 증거는 미확인 상태이며 수치·PASS를 임의로 기입하지 않는다.
+[기존 VM 증거](docs/evidence/verification.md) · [이번 시험 기록](docs/evidence/improvement-verification.md) · [요구사항·시험 추적표](docs/evaluation/traceability.md).
 
 ## 16. 평가 준비
 [공식 평가 원문](docs/evaluation/criteria.md) · [요구사항 및 평가 추적표](docs/evaluation/traceability.md) · [미션 요구사항](docs/mission.md)
 
-공식 체크리스트 19문항을 원문 순서대로 매핑했다. 문항별 평가 사전 설계 초안 및 학습 장 연결을 반영했다. 실제 구현 근거와 실행·재현은 미검증이다.
+공식 체크리스트 19문항을 원문 순서대로 매핑했다. 기존 기능형 시험 E01~E08의 8/19 PASS와 E09~E19 학습자의 설명·시연 미검증을 구분한다. [평가·실제 코드·학습 장·발표 연결](docs/evaluation/code-map.md).
 
 [실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변](docs/evaluation/answers.md) · [기술 설명](docs/evaluation/explanations.md) · [실제 근거](docs/evaluation/evidence.md) · [재현 명령](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md) · [학습자 체크리스트](docs/evaluation/checklist.md). 학습자 숙달과 공식 채점은 미확인이다.
 
 ## 17. 트러블슈팅
-SSH 접속 단절, 앱 포트 충돌, 디렉터리 권한 실패, cron 환경 변수 및 로그 증가 여부를 우선 확인한다. 해결 기록은 실제 실습 후 작성한다.
+SSH 접속 단절, 앱 포트 충돌, 디렉터리 권한 실패, cron 환경 변수 및 로그 증가 여부를 우선 확인한다. [통합 운영·장애 대응 안내](docs/operations.md#4-상태와-장애-대응표)를 참고한다. 실제 결과와 복구 기록은 사용자 실습 후 남긴다.
 
 ## 18. 한계 및 확장 방향
 제공 바이너리는 실행 대상이며 Bash 자동화가 핵심이다. Nginx 등 다른 대상에 적용하거나 중앙 로그 관리로 확장하는 것은 제안이며 실제 구현이 아니다.
