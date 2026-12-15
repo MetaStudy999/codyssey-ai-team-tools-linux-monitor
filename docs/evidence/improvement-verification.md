@@ -28,9 +28,15 @@ PASS unavailable logger does not mask monitor failure (fixture)
 
 설정 검사에서는 기본 및 대체 절대 앱 경로와 포트·로그·키·업로드·임계값 충돌을 확인했다. 진단 도구는 가짜 관제 스크립트와 모의 logger를 사용했다. 실제 저널 전달을 검증한 것은 아니다.
 
+## GitHub Actions 원격 시험
+
+- 시험 대상 커밋: 85902209e3bdf3302ea7029b7e8b8405e62e3a30
+- [워크플로 실행 49580758108](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49580758108), GitHub 호스팅 Ubuntu 24.04 설정, 작업 bash-tests: completed / success.
+- 확인된 단계: Bash syntax, Existing monitor tests, Configuration and diagnostic tests 모두 success. 실제 앱 또는 사용자 VM을 건드리지 않는 격리 시험이다.
+- 이 검증 기록의 후속 커밋은 문서만 바꾸며 시험한 코드·워크플로는 동일하다.
+
 ## 검증 범위 밖
 
-- 새 CI 구성의 GitHub 실행 결과: 원격 워크플로 실행 후 별도 확인.
 - 실제 제공 앱/SSH/UFW/ACL/cron 재시험 및 사용자 VM에서의 새 도구 설치: 미실시.
 - ShellCheck: 해당 환경에 설치되지 않았으며 시스템 전역 설치를 하지 않았다.
 - 실제 운영 데이터, 설정, 로그 삭제·변경 없음. 공식 평가 19문항의 기존 상태와 사용자 직접 수행 미확인 상태 유지.

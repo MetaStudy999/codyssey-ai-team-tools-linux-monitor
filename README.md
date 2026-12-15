@@ -195,7 +195,7 @@ bash tests/improvement-test.sh
 저장된 2026-12-12 전용 VM 실측: SSH/방화벽/계정 권한 → Boot Sequence 5단계 및 Agent READY → 포트·monitor.sh → cron 로그 증가. [시연 절차와 대체 기록](docs/presentation/demo.md). 신규 사용자 시연은 미검증.
 
 ## 15. 기능 시험 및 검증
-기존 전용 VM에서 필수 11/11 PASS를 기록했다. 2026-12-16 개선 후보의 기존 관제 시험 8/8 및 새 보조 도구 시험 6/6을 별도 격리 환경에서 확인했다. 이 결과는 사용자 VM 전체 시험이나 실제 시스템 로그 전달을 뜻하지 않는다.
+기존 전용 VM에서 필수 11/11 PASS를 기록했다. 2026-12-16 개선 후보의 기존 관제 시험 8/8 및 새 보조 도구 시험 6/6을 별도 격리 환경에서 확인했다. [GitHub Actions](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49580758108)에서도 문법·기존·신규 시험 단계가 모두 성공했다. 이 결과는 사용자 VM 전체 시험이나 실제 시스템 로그 전달을 뜻하지 않는다.
 
 [기존 VM 증거](docs/evidence/verification.md) · [이번 시험 기록](docs/evidence/improvement-verification.md) · [요구사항·시험 추적표](docs/evaluation/traceability.md).
 

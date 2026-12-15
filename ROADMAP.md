@@ -12,7 +12,7 @@
 | KP04 | [설정 예시](config/mission.env.example) 및 읽기 전용 사전 점검, 불일치 거부 시험 | DONE (도구·격리 시험); 실제 운영 적용 미확인 |
 | KP05 | [통합 운영 절차](docs/operations.md)와 기존 일정을 보존한 선택 진단 도구 | DONE (도구·문서); 사용자 VM 설치 NOT_VERIFIED |
 | KP06 | 경고/오류 별도 시스템 로그 전달, 기존 종료 코드 보존, 권한·복구 안내 | DONE (모의 logger 시험); 실제 VM 전달 NOT_VERIFIED |
-| KP07 | 기존 8건·신규 6건 시험과 Bash 문법 검사, 읽기 전용 CI 구성 | DONE (격리 시험); GitHub Actions 실행 결과 별도 확인 |
+| KP07 | 기존 8건·신규 6건 시험과 Bash 문법 검사, 읽기 전용 CI 구성 | DONE (격리 시험 및 [GitHub Actions 성공](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/actions/runs/49580758108)) |
 | KP08 | 기존 교안 12장/실습 12장 보존, 평가·함수·장별 지식 지도 | DONE (문서) |
 | KP09 | [19문항 코드·발표 연결표](docs/evaluation/code-map.md), 발표 10장 보존 | DONE (문서); 사용자 설명·시연 NOT_VERIFIED |
 | KP10 | 기존/신규 격리 시험 및 변경 범위 확인, 최종 사용자 인수 | IN_PROGRESS (사용자 VM·공식 평가 NOT_VERIFIED) |
