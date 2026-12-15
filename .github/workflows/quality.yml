@@ -20,4 +20,7 @@ jobs:
         run: bash tests/monitor-test.sh
       - name: Configuration and diagnostic tests
         run: bash tests/improvement-test.sh
-      # No sudo, system changes, external app execution, VM test or deploy.
+      - name: Actual diagnostic journal delivery (GitHub-hosted runner only)
+        run: bash tests/diagnostic-journal-test.sh
+      # The journal test uses sudo only to read its own tagged test messages.
+      # No installation, account/firewall changes, external app execution, VM test or deploy.
