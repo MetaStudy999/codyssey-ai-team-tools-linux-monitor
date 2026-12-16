@@ -84,15 +84,33 @@ bash bin/mission-4-1-install-packages.sh
 
 첫 명령은 조회만 하고, 두 번째는 부족한 기본 패키지를 설치하므로 승인된 실습 VM에서만 실행한다. SSH 서버·UFW·cron은 VM 콘솔 및 스냅샷 확보 후 `--services` 옵션으로 별도 설치한다. 패키지 설치가 서비스를 시작할 수 있으므로 [제2장 실습](docs/labs/02-isolated-ubuntu-environment.md)과 제3장 안전 절차를 먼저 확인한다.
 
+다음은 [초기 시스템 설정 스크립트](bin/mission-4-1-setup-system.sh)이다. 전용 Ubuntu VM 콘솔과 스냅샷을 확보하고 먼저 조회한다. 패키지의 `--services` 설치가 완료되어 있어야 한다.
+
+```bash
+sudo bash bin/mission-4-1-setup-system.sh all --check
+sudo bash bin/mission-4-1-setup-system.sh ssh --apply
+```
+
+**별도 PC에서 일반 관리 계정으로 20022 포트 SSH 로그인 및 설정을 확인한 뒤**, 전용 VM 콘솔에서 방화벽과 계정을 각각 준비한다.
+
+```bash
+sudo bash bin/mission-4-1-setup-system.sh firewall --apply
+sudo bash bin/mission-4-1-setup-system.sh users --apply
+sudo bash bin/mission-4-1-setup-system.sh all --check
+```
+
+`--apply`마다 표시된 확인 문구를 직접 입력한다. 원격 SSH 연결 및 기존 충돌 정책은 자동 변경하지 않는다. [제3장 SSH·방화벽 실습](docs/labs/03-ssh-and-firewall.md) · [제4장 계정·그룹 실습](docs/labs/04-users-and-groups.md). 실제 로그인·외부 연결·접근 권한 검증은 별도 수행한다. `all`은 조회 전용이며 일괄 강제 변경은 금지한다.
+
 저장소 루트에서 확인한다. 시스템 설정을 변경하지 않는다.
 
 ```bash
 bash bin/check-config.sh
 bash tests/monitor-test.sh
 bash tests/improvement-test.sh
+bash tests/system-setup-test.sh
 ```
 
-첫 명령은 환경 변수 계약 검사이고 나머지는 격리 임시 파일/모의 데이터 시험이다. 전용 VM 설치, 제공 앱의 키 경로 조건, cron 적용 및 복구는 [실행 및 인계 기록](docs/progress.md#전용-실습-vm-실행-및-b4-2-인계)과 [통합 운영 안내](docs/operations.md)를 따른다.
+첫 명령은 환경 변수 계약 검사이고 나머지는 격리 임시 파일/모의 데이터 시험이다. 신규 시스템 설정 시험은 실제 SSH·방화벽·사용자를 변경하지 않는다. 전용 VM 설치, 제공 앱의 키 경로 조건, cron 적용 및 복구는 [실행 및 인계 기록](docs/progress.md#전용-실습-vm-실행-및-b4-2-인계)과 [통합 운영 안내](docs/operations.md)를 따른다.
 
 ## 13. 장별 따라하기
 
