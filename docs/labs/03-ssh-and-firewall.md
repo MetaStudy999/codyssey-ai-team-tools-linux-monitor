@@ -8,6 +8,55 @@
 
 **준비:** 격리 Linux VM 및 제2장 복구 조건, 일반 계정. 예상 40~90분. 조건 미충족 시 설정·실행을 중단한다.
 
+### 자동화 방법 (기존 수동 실습도 아래에 보존)
+
+[초기 시스템 설정 스크립트](../../bin/mission-4-1-setup-system.sh)는 Ubuntu 22.04/24.04 LTS 전용 신규 가상 머신(VM)에서 SSH와 UFW를 단계적으로 설정한다. 운영 서버, WSL/컨테이너, 원격 SSH 및 일반 의사 터미널(pts)은 적용 대상이 아니다. 실제 변경 전에 VM의 문자 콘솔(예: /dev/tty3 또는 가상 직렬 콘솔)에서 관리자 로그인, 스냅샷 및 기존 계정의 SSH 로그인 수단을 확인한다. 초기 패키지 스크립트의 서비스 설치가 선행 조건이다.
+
+**1. 현재 상태만 확인** (저장소 최상위, 변경 없음)
+
+```bash
+sudo bash bin/mission-4-1-setup-system.sh ssh --check
+sudo bash bin/mission-4-1-setup-system.sh firewall --check
+```
+
+미설정 초기 VM의 종료 코드 1은 요구값 미충족이며 설치 실패를 뜻하지 않는다.
+
+**2. SSH 자동 설정**
+
+```bash
+sudo bash bin/mission-4-1-setup-system.sh ssh --apply
+```
+
+확인 문구 `APPLY ssh`를 입력한다. 스크립트는 표준 SSH 설정 폴더, 문법, 기존 리슨 포트, UFW 상태를 검사하고 필요 시 표준 임시 런타임 디렉터리 `/run/sshd`를 준비한다. 기존 설정을 덮어쓰지 않고 `/etc/ssh/sshd_config.d/00-b41-lab.conf`에 Port 20022/PermitRootLogin no를 신규 생성한다. 원래 ssh.service 또는 Ubuntu 24.04 표준 ssh.socket 방식을 유지한다. 명시적 Port 22, 다른 Include/Match/ListenAddress, 사용자 정의 systemd 설정 또는 포트 충돌은 자동 해결하지 않고 중단한다. 이전 설정을 `/root/b41-ssh.*`에 백업한다. 새 설정 문법·유효 값·리스닝 검증이 실패하면 이번 파일만 제거하고 원래 SSH 방식을 복구 시도한다.
+
+**3. 별도 클라이언트에서 새 SSH 접속 확인**
+
+아래 USER와 VM_IP는 실제 기존 일반 관리 계정과 VM IP로 바꾼다. Root 거부는 유효 설정과 함께 확인한다. 새 포트에서 일반 계정 로그인이 성공하지 않으면 방화벽 적용을 진행하지 않는다.
+
+```bash
+ssh -p 20022 USER@VM_IP
+ssh -o BatchMode=yes -p 20022 root@VM_IP
+```
+
+**4. 방화벽 자동 설정** (VM 콘솔)
+
+```bash
+sudo bash bin/mission-4-1-setup-system.sh firewall --apply
+```
+
+`APPLY firewall` 및 별도 클라이언트 접속 성공 확인 문구 `SSH_OK`를 입력한다. UFW가 비활성이고 기존 사용자 규칙이 비어 있거나 목표 포트만 있을 때만 적용한다. TCP 20022·15034 허용, 수신 기본 차단, 송신 기본 허용, UFW 활성화를 이 순서대로 진행한다. 이미 목표 상태이면 건너뛰며 활성인 비일치 UFW 또는 다른 규칙/방화벽 서비스는 자동 삭제·초기화하지 않는다. `/root/b41-ufw.*`에 구성과 기존 상태를 백업하고 실패 시 이전 비활성 상태와 설정을 복구 시도한다. UFW 사용자 규칙 검사는 사용자 정의 netfilter 규칙이나 외부 네트워크 정책까지 입증하지 않는다.
+
+**5. 최종 확인**
+
+```bash
+sudo bash bin/mission-4-1-setup-system.sh ssh --check
+sudo bash bin/mission-4-1-setup-system.sh firewall --check
+```
+
+별도 PC에서 SSH 재접속을 확인한다. 앱을 시작한 후 15034 연결 및 다른 리슨 포트의 차단을 검증한다. 자동 복구가 실패하면 VM 콘솔에서 백업 경로를 확인하고 승인된 스냅샷을 복원한다. 백업에는 SSH 호스트 키 등 비밀 데이터가 들어 있으므로 저장소에 올리지 않는다. 스크립트의 모의 시험은 통과했지만 사용자 VM의 실제 설정 및 외부 연결은 NOT_VERIFIED다.
+
+참고: [Ubuntu UFW 설명서](https://manpages.ubuntu.com/manpages/noble/man8/ufw.8.html), [Ubuntu 24.04 SSH 소켓 설정 재로드 안내](https://lists.ubuntu.com/archives/foundations-bugs/2024-June/517043.html) (2026-12-17 확인). 아래 수동 절차의 ssh.service 단계는 소켓 방식에 그대로 적용하지 않는다.
+
 ## 실습 3.1 — 변경 전 기준선 확보
 
 **필수 조건:** 제2장 완료, 본인 소유 전용 Ubuntu VM, 일반 계정의 관리 권한, VM 콘솔 로그인 확인, 스냅샷 확보. 아래 sudo -n은 암호 입력 없이 가능한 승인된 관리자 권한만 사용한다. 실패하면 중단한다. 원격 연결만 가능한 환경에서는 실행하지 않는다.
