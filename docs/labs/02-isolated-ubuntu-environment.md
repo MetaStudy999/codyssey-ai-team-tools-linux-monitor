@@ -33,7 +33,7 @@ command -v systemd-detect-virt >/dev/null && systemd-detect-virt
 ```bash
 git rev-parse --show-toplevel
 git rev-parse HEAD
-for tool in bash git unzip file ssh sshd ss ps pgrep getfacl setfacl crontab; do
+for tool in bash git gh nano unzip file ssh sshd ss ps pgrep getfacl setfacl crontab; do
   if command -v "$tool" >/dev/null 2>&1; then
     printf 'FOUND %s\n' "$tool"
   else
@@ -57,10 +57,37 @@ sha256sum assets/agent-app.zip
 
 ```bash
 sudo apt-get update
-sudo apt-get install git unzip file iproute2 procps acl openssh-client
+sudo apt-get install git gh nano unzip file iproute2 procps acl openssh-client
 ```
 
 apt-get update는 패키지 목록을 갱신하고 install은 선택 패키지를 설치한다. 이미 갖춘 도구는 제외해 실행할 수 있다. sudo 권한이 없거나 암호를 요구하여 실행할 수 없다면 중지하고 관리자에게 요청한다. 운영 호스트에서는 실행하지 않는다.
+
+### 초기 패키지 자동 준비 스크립트
+
+저장소 최상위 폴더에서 [mission-4-1-install-packages.sh](../../bin/mission-4-1-install-packages.sh)를 실행한다. Ubuntu 22.04/24.04 LTS 대상이며 공식 미션에서 허용한 다른 동등 환경은 이 스크립트의 자동 설치 범위에 포함하지 않는다. 기본 도구 중 없는 것만 설치한다.
+
+```bash
+# 설치 여부 조회 (미설치 패키지가 있으면 종료 코드 1)
+bash bin/mission-4-1-install-packages.sh --check
+# 설치 권한이 있는 격리 Ubuntu VM에서만 기본 패키지 설치
+bash bin/mission-4-1-install-packages.sh
+# gh와 nano 설치 확인
+gh --version
+nano --version
+```
+
+- `gh`: GitHub 명령줄 인터페이스(Command Line Interface, CLI). 저장소·이슈·변경 요청을 터미널에서 관리한다. 스크립트는 GitHub 로그인이나 토큰 설정을 수행하지 않는다.
+- `nano`: 터미널 텍스트 편집기. 예: `nano bin/monitor.sh`로 파일 내용을 열 수 있다. 기존 소스의 수정은 승인된 범위에서만 한다.
+- `--check`: 설치된 패키지와 부족한 패키지만 표시한다. `[NEED]`는 설치 필요이며 설치가 실패했다는 뜻이 아니다.
+
+제3장 이후, 실습 2.4에서 확인한 전용 VM 콘솔·복구 스냅샷과 설치 승인이 모두 확보된 경우에만 서비스 패키지를 준비한다. 원격 SSH 세션이나 systemd가 없는 환경에서는 실행하지 않는다. 명령은 일반 사용자로 실행하며 서비스 시작 가능성 안내 후 `INSTALL`을 입력해야 진행한다.
+
+```bash
+bash bin/mission-4-1-install-packages.sh --services
+bash bin/mission-4-1-install-packages.sh --services --check
+```
+
+이 명령은 SSH 서버·UFW·cron 패키지를 준비할 뿐 방화벽 활성화, SSH 포트 변경, 계정 생성, cron 일정 등록을 하지 않는다. 설치 과정 자체는 기본 설정 생성 또는 서비스 시작을 발생시킬 수 있다. 기존 보안 정책과 일정은 별도 제3장 이후 실습에서 확인한다. 실제 Ubuntu 패키지 설치 및 서비스 동작은 NOT_VERIFIED이며 성공 시 패키지 검사와 서비스 기능 검증을 별도로 기록한다.
 
 ## 실습 2.4 — 복구 준비 및 증거 계획
 
