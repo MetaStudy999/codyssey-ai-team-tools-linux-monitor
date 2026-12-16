@@ -107,7 +107,7 @@ try:
             last=i
             child.sendline(replies[i])
         elif i==5:
-            child.expect(r'([0-9]+)\r?\n',timeout=10)
+            child.expect(r'([0-9]+)\r*\n',timeout=10)
             rc=int(child.match.group(1))
             child.expect(pexpect.EOF,timeout=90)
             child.close()
