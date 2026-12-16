@@ -53,7 +53,7 @@ Ubuntu 22.04 LTS 또는 동등 환경, Bash, SSH, UFW 또는 firewalld(택1), AC
 
 | 위치 | 책임 |
 |---|---|
-| bin/ | 기존 관제·앱 실행 및 선택 사전 점검·진단 |
+| bin/ | 기존 관제·앱 실행 및 선택 사전 점검·진단, [초기 패키지 준비](bin/mission-4-1-install-packages.sh) |
 | config/ | [공식 환경 설정 예시](config/mission.env.example) |
 | deploy/ | 기존 매분 cron 설정 |
 | tests/ | 기능·격리·VM 시험 및 [개선 도구 시험](tests/improvement-test.sh) |
@@ -66,12 +66,23 @@ Ubuntu 22.04 LTS 또는 동등 환경, Bash, SSH, UFW 또는 firewalld(택1), AC
 Ubuntu 22.04 LTS 또는 동등 환경. CPU 아키텍처에 맞는 x86/ARM64 제공 파일 사용. 일반 계정 원칙, 필요한 경우에만 sudo. SSH/방화벽/계정 변경은 격리 VM 및 복구 접속 확보 후 실행.
 
 ## 12. 빠른 시작
+새 격리 Ubuntu 22.04/24.04 LTS 실습 VM에서 Git이 없으면 먼저 `sudo apt-get update && sudo apt-get install -y git`을 실행한다. 운영 호스트에는 설치하지 않는다.
+
 저장소 열기(기존 작업 폴더와 충돌하지 않는 위치에서 실행):
 
 ```bash
 git clone https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor.git
 cd codyssey-ai-team-tools-linux-monitor
 ```
+
+저장소 루트에서 [초기 패키지 준비 스크립트](bin/mission-4-1-install-packages.sh)를 사용한다. `gh`(GitHub 명령줄 도구)와 `nano`(터미널 편집기)를 포함하며 이미 설치된 패키지는 건너뛴다.
+
+```bash
+bash bin/mission-4-1-install-packages.sh --check
+bash bin/mission-4-1-install-packages.sh
+```
+
+첫 명령은 조회만 하고, 두 번째는 부족한 기본 패키지를 설치하므로 승인된 실습 VM에서만 실행한다. SSH 서버·UFW·cron은 VM 콘솔 및 스냅샷 확보 후 `--services` 옵션으로 별도 설치한다. 패키지 설치가 서비스를 시작할 수 있으므로 [제2장 실습](docs/labs/02-isolated-ubuntu-environment.md)과 제3장 안전 절차를 먼저 확인한다.
 
 저장소 루트에서 확인한다. 시스템 설정을 변경하지 않는다.
 
