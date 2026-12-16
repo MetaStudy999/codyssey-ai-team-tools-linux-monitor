@@ -4,6 +4,36 @@
 
 [교안](../chapters/04-users-and-groups.md) · [평가 안내](../evaluation/EVALUATION_GUIDE.md)
 
+### 사용자·그룹 자동화 (기존 수동 실습도 아래에 보존)
+
+SSH와 방화벽 검증을 마친 전용 VM 콘솔에서 [초기 시스템 설정 스크립트](../../bin/mission-4-1-setup-system.sh)를 사용한다. 운영/공유 시스템에서는 적용하지 않는다. 기존 계정과 그룹을 먼저 조회한다.
+
+```bash
+sudo bash bin/mission-4-1-setup-system.sh users --check
+sudo bash bin/mission-4-1-setup-system.sh users --apply
+```
+
+`APPLY users`를 입력하면 agent-common/agent-core 두 역할 그룹과 agent-admin/agent-dev/agent-test 세 계정을 생성한다. 사용자별 개인 기본 그룹도 자동 생성되므로 리눅스 전체 그룹 수가 두 개라는 뜻은 아니다.
+
+| 계정 | agent-common | agent-core |
+|---|---|---|
+| agent-admin | 소속 | 소속 |
+| agent-dev | 소속 | 소속 |
+| agent-test | 소속 | 미소속 |
+
+이미 위 구성 및 개인 기본 그룹, 표준 홈·셸, 정확한 구성원이 일치하면 건너뛴다. 기존 또는 부분 생성된 계정·그룹·홈이 목표와 다르면 덮어쓰거나 자동 삭제하지 않고 중단한다. `/root/b41-users.*`에 계정 데이터 파일을 보호하여 백업한다. 비밀번호 해시가 포함될 수 있으므로 절대 저장소에 올리지 않는다. 부분 실패는 실제 상태를 확인한 뒤 VM 스냅샷으로 복구한다. 비밀번호, SSH 키, sudo 권한 및 디렉터리 ACL은 이 단계에서 설정하지 않는다.
+
+```bash
+sudo bash bin/mission-4-1-setup-system.sh users --check
+id agent-admin
+id agent-dev
+id agent-test
+getent group agent-common
+getent group agent-core
+```
+
+계정·그룹 검증은 파일 접근 권한 시험과 다르다. 제5장 ACL 검증은 별도이며 사용자 VM 실제 생성은 NOT_VERIFIED다.
+
 ## 실습 4.1 — 변경 전 점검
 
 **전용 격리 VM에서만 실행.** 제2장 스냅샷·콘솔 복구, 제3장 관리 접속을 확보한다. sudo -n 실패 시 중단한다. 이미 있는 계정·그룹은 아래 조회로 확인하고 역할이 다른 기존 항목이 있으면 수정하지 않는다.
