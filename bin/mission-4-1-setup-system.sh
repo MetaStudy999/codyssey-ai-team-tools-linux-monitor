@@ -125,11 +125,11 @@ rules_targets_only() {
     awk '
       /^[[:space:]]*$/ {next}
       /^Added user rules \(see .ufw status. for running firewall\):$/ {next}
-      /^None$/ {next}
+      /^(None|\(None\))$/ {empty++; next}
       /^ufw allow 20022\/tcp$/ {a++; next}
       /^ufw allow 15034\/tcp$/ {b++; next}
       {bad=1}
-      END {exit !(a<=1 && b<=1 && !bad)}'
+      END {exit !(a<=1 && b<=1 && empty<=1 && !(empty && (a || b)) && !bad)}'
 }
 rules_complete() {
     rules_targets_only <<< "$1" &&
