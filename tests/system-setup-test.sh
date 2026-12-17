@@ -50,6 +50,10 @@ status=$'Status: active\nDefault: deny (incoming), allow (outgoing), disabled (r
 empty_rules() { rules_targets_only <<< 'None'; }
 extra_rule() { rules_targets_only <<< "$rules"$'\nufw allow 22/tcp'; }
 expect ufw_empty_rules empty_rules
+actual_empty_rules() { rules_targets_only <<< $'Added user rules (see \'ufw status\' for running firewall):\n(None)'; }
+contradictory_rules() { rules_targets_only <<< "$rules"$'\n(None)'; }
+expect ufw_actual_empty_rules actual_empty_rules
+reject ufw_contradictory_empty_marker contradictory_rules
 expect ufw_exact_rules rules_complete "$rules"
 reject ufw_extra_rule extra_rule
 expect ufw_target_ipv6 ufw_active_target "$status" "$rules" yes

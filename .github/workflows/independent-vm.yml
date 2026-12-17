@@ -1,0 +1,25 @@
+name: B4-1 independent Ubuntu VM integration
+on:
+  push:
+    branches: ['verify/b4-1-independent-vm-20261217']
+    paths: ['.github/workflows/independent-vm.yml', 'tests/system-setup-vm.sh', 'tests/launch-system-vm.sh']
+permissions:
+  contents: read
+jobs:
+  isolated-ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare QEMU on ephemeral hosted runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils cloud-image-utils python3-pexpect gnupg
+      - name: Validate harness
+        run: |
+          bash -n tests/system-setup-vm.sh
+          bash -n tests/launch-system-vm.sh
+      - name: Boot independent Ubuntu guest and run actual integration checks
+        run: bash tests/launch-system-vm.sh
