@@ -4,6 +4,8 @@
 
 > 2026-12-17: 독립 Ubuntu VM 통합 시험 10/10 PASS. 사용자 iMac의 OrbStack Ubuntu 24.04.5 실습 환경에서 핵심 설정·앱 구동·관제·cron 자동 누적을 직접 확인했다(사용자가 제공한 터미널 기록). 일부 실패 분기와 학습자 설명·공식 채점은 별도 검증 범위다.
 
+> 2026-12-17 11:37~11:38 KST에 B4-1 최종 로컬 백업과 B4-2 인수 증거를 보존했다. 이 시점에는 앱의 TCP 15034 리스너가 없었다. cron 실행 기록은 계속 추가됐고 관제 로그는 30줄로 유지됐다. [최종 백업 및 증거 8종·평가 19문항](docs/evidence/2026-12-17-local/README.md)
+
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
 [통합 개선 로드맵](ROADMAP.md) · [설계·함수 책임](docs/architecture/design.md) · [통합 운영 안내](docs/operations.md) · [평가·코드·발표 연결](docs/evaluation/code-map.md) · [최종 인수 점검](docs/evaluation/final-handoff.md) · **[최신 제출용 수행 내역서·평가 19문항](docs/submission/final-report-user-environment-20261217.md)** · [이전 제출 초안](docs/submission/final-report.md) · [발표·평가 최종 점검](docs/submission/presentation-review.md)
