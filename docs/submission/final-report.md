@@ -1,5 +1,7 @@
 # 미션 B4-1 요구사항 수행 내역서 (제출용 초안)
 
+> **2026-12-17 갱신 안내:** 사용자 실습 기록이 추가되었다. 최신 제출용 문서는 [2026-12-17 사용자 환경 최종 검증 보고서 및 평가 19문항](final-report-user-environment-20261217.md)를 사용한다. 아래는 2026-12-16 기준의 역사적 초안으로 보존한다.
+
 - 미션: B4-1 리눅스 시스템 관제 및 자동화(Linux Monitor)
 - 대상 버전: [main 병합 커밋 5982fab](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/commit/5982fab724bd5efa9c358655f85e775d3810d7fe)
 - 작성 기준: 2026-12-16
